@@ -61,7 +61,7 @@ function App() {
           <Route path="/blog/25-website-mistakes-that-hurt-google-rankings" element={<Websitemistakes />} />   
           <Route path="/blog/technical-seo-checklist-for-business-websites" element={<TechnicalSEOChecklist />} /> 
           <Route path="/blog/ai-powered-web-development" element={<AIPowered />} /> 
-          <Route path="/blog/Website-Gets-Traffic-But-No-Leads" element={<WebsiteGetsTrafficButNoLeads />} /> 
+          <Route path="/blog/website-gets-traffic-but-no-leads" element={<WebsiteGetsTrafficButNoLeads />} /> 
           <Route path="/blog/shopify-website-development-cost-india" element={<ShopifyWebsiteCostIndia />} />
           <Route path="/blog/shopify-speed-optimization-guide" element={<ShopifySpeedOptimization />} />
           <Route path="/blog/shopify-store-migration-guide" element={<ShopifyStoreMigration />} />
