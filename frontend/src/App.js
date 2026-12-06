@@ -26,6 +26,7 @@ import ContactFloatingButton from "./components/ContactFloatingButton";
 import WebsiteGetsTrafficButNoLeads from "./pages/Blogs/WebsiteGetsTrafficButNoLeads";
 import ShopifyWebsiteCostIndia from "./pages/Blogs/ShopifyWebsiteCostIndia";
 import ShopifySpeedOptimization from "./pages/Blogs/ShopifySpeedOptimization";
+import ShopifyStoreMigration from "./pages/Blogs/ShopifyStoreMigration";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -63,6 +64,7 @@ function App() {
           <Route path="/blog/Website-Gets-Traffic-But-No-Leads" element={<WebsiteGetsTrafficButNoLeads />} /> 
           <Route path="/blog/shopify-website-development-cost-india" element={<ShopifyWebsiteCostIndia />} />
           <Route path="/blog/shopify-speed-optimization-guide" element={<ShopifySpeedOptimization />} />
+          <Route path="/blog/shopify-store-migration-guide" element={<ShopifyStoreMigration />} />
           <Route path="/blogs" element={<Blogs />} />
           <Route path="*" element={<Home />} />
         </Routes>
