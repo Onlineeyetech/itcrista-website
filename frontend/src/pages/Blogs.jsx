@@ -26,15 +26,6 @@ const BLOG_POSTS = [
     img: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1800&q=80",
   },
   {
-    title: "Why High-Growth Ecommerce Brands Choose Custom Shopify Development in 2026",
-    excerpt: "Discover why growing ecommerce brands are moving beyond generic Shopify themes and investing in custom Shopify development for better performance, SEO, conversions, and long-term growth.",
-    slug: "/blog/custom-website-development-guide",
-    category: "Ecommerce",
-    date: "May 25, 2026",
-    read: "6 min",
-    img: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=1200&q=80",
-  },
-  {
     title: "Shopify vs WordPress: Which is Better for Business",
     excerpt: "From edge caching to image strategy — the moves that consistently bring LCP under one second on real production traffic.",
     slug: "/blog/shopify-vs-wordpress",
@@ -78,6 +69,15 @@ const BLOG_POSTS = [
     date: "June 26, 2026",
     read: "20 min",
     img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1800&q=80",
+  },
+     {
+    title: "Why High-Growth Ecommerce Brands Choose Custom Shopify Development in 2026",
+    excerpt: "Discover why growing ecommerce brands are moving beyond generic Shopify themes and investing in custom Shopify development for better performance, SEO, conversions, and long-term growth.",
+    slug: "/blog/custom-website-development-guide",
+    category: "Ecommerce",
+    date: "May 25, 2026",
+    read: "6 min",
+    img: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=1200&q=80",
   },
 ];
 
