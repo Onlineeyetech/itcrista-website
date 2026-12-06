@@ -24,6 +24,7 @@ import TechnicalSEOChecklist from "./pages/Blogs/TechnicalSEOChecklist";
 import AIPowered from "./pages/Blogs/AIPowered";
 import ContactFloatingButton from "./components/ContactFloatingButton";
 import WebsiteGetsTrafficButNoLeads from "./pages/Blogs/WebsiteGetsTrafficButNoLeads";
+import ShopifyWebsiteCostIndia from "./pages/blogs/ShopifyWebsiteCostIndia";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
