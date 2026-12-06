@@ -7,6 +7,24 @@ import { Search, ArrowUpRight, Clock, Calendar, Tag, BookOpen } from "lucide-rea
 /*                    Reusable blog dataset                            */
 /* ------------------------------------------------------------------ */
 const BLOG_POSTS = [
+     {
+    title: "Shopify Store Migration Guide (2026): Move Your Website Without Losing SEO or Data",
+    excerpt: "Planning to migrate your ecommerce website to Shopify? Learn how to transfer products, customers, orders, URLs and SEO settings while avoiding common migration mistakes.",
+    slug: "/blog/shopify-store-migration-guide",
+    category: "Store Migration",
+    date: "December 10, 2026",
+    read: "12 min",
+    img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1800&q=80",
+  },
+     {
+    title: "Shopify Website Development Cost in India (2026): Complete Pricing Guide",
+    excerpt: "Discover Shopify website development costs in India in 2026. Compare basic, professional and custom Shopify store pricing, features and additional expenses.",
+    slug: "/blog/shopify-website-development-cost-india",
+    category: "Web Development",
+    date: "December 06, 2026",
+    read: "15 min",
+    img: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1800&q=80",
+  },
     {
     title: "Why Your Website Gets Traffic But No Leads: 15 Conversion Problems",
     excerpt: "Getting website traffic but no leads? Discover 15 common conversion problems that stop visitors from becoming customers, from weak CTAs and poor UX to slow performance, unclear messaging, and trust issues.",
