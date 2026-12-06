@@ -43,30 +43,54 @@ export default function ContactFloatingButton() {
   return (
     <>
       {/* Floating button — mobile only */}
-      <div
-        className="lg:hidden fixed bottom-5 right-5 z-[80]"
-        data-testid="contact-fab-wrapper"
-      >
-        <motion.button
-          type="button"
-          onClick={() => setOpen(true)}
-          data-testid="contact-fab-button"
-          aria-label="Open contact form"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4, type: "spring", stiffness: 260, damping: 22 }}
-          whileTap={{ scale: 0.94 }}
-          whileHover={{ scale: 1.04 }}
-          className="group relative inline-flex items-center gap-2.5 pl-4 pr-5 py-3.5 rounded-full bg-white text-[#071120] font-semibold text-sm shadow-[0_10px_40px_-8px_rgba(6,182,212,0.55),0_4px_16px_rgba(0,0,0,0.35)] border border-white/70 backdrop-blur"
-        >
-          <span className="absolute -inset-1 rounded-full bg-gradient-to-r from-[#06B6D4]/40 via-[#3B82F6]/30 to-[#7C3AED]/40 blur-lg opacity-70 group-hover:opacity-100 group-active:opacity-100 transition-opacity -z-10" />
-          <span className="w-9 h-9 -ml-2 rounded-full bg-gradient-to-br from-[#06B6D4] via-[#3B82F6] to-[#7C3AED] grid place-items-center text-white shadow-inner">
-            <MessageCircle className="w-4 h-4" />
-          </span>
-          {/* <span className="font-display tracking-tight">Contact Us</span> */}
-          {/* <span className="w-2 h-2 rounded-full bg-[#06B6D4] animate-pulse" /> */}
-        </motion.button>
-      </div>
+    
+{/* Floating button — mobile only */}
+<div
+  className="lg:hidden fixed right-4 bottom-5 z-[80]"
+  data-testid="contact-fab-wrapper"
+>
+  <motion.button
+    type="button"
+    onClick={() => setOpen(true)}
+    data-testid="contact-fab-button"
+    aria-label="Open contact form"
+    initial={{ opacity: 0, y: 30, scale: 0.8 }}
+    animate={{ opacity: 1, y: 0, scale: 1 }}
+    transition={{
+      delay: 0.4,
+      type: "spring",
+      stiffness: 260,
+      damping: 22
+    }}
+    whileTap={{ scale: 0.92 }}
+    whileHover={{ scale: 1.05 }}
+    className="
+      relative
+      w-[54px] h-[54px]
+      min-w-[54px] min-h-[54px]
+      rounded-full
+      flex items-center justify-center
+      bg-gradient-to-br from-[#06B6D4] via-[#3B82F6] to-[#7C3AED]
+      text-white
+      border border-white/40
+      shadow-[0_8px_30px_rgba(6,182,212,0.4)]
+      outline-none
+      p-0 m-0
+      overflow-visible
+    "
+  >
+    {/* Glow */}
+    <span className="absolute inset-[-5px] rounded-full bg-gradient-to-r from-[#06B6D4] via-[#3B82F6] to-[#7C3AED] opacity-40 blur-md -z-10" />
+
+    {/* Icon */}
+    <MessageCircle
+      className="w-[23px] h-[23px] relative z-10"
+      strokeWidth={2.2}
+    />
+
+  </motion.button>
+</div>
+
 
       {/* Popup */}
       <ContactPopup open={open} onClose={close} />
