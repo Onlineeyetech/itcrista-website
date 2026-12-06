@@ -12,6 +12,15 @@ const posts = [
     read: "15 min",
     img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1800&q=80",
   },
+    {
+    title: "AI-Powered Web Development: How AI Is Transforming Coding, Testing & UX in 2026",
+    excerpt: "Discover how AI is transforming coding, testing, UX, and modern website development in 2026.",
+    slug: "/blog/ai-powered-web-development",
+    category: "Web Development",
+    date: "July 26, 2026",
+    read: "6 min",
+    img: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1800&q=80",
+  },
   {
     title: "Why High-Growth Ecommerce Brands Choose Custom Shopify Development in 2026",
     excerpt: "Discover why growing ecommerce brands are moving beyond generic Shopify themes and investing in custom Shopify development for better performance, SEO, conversions, and long-term growth.",
