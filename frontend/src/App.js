@@ -24,7 +24,7 @@ import TechnicalSEOChecklist from "./pages/Blogs/TechnicalSEOChecklist";
 import AIPowered from "./pages/Blogs/AIPowered";
 import ContactFloatingButton from "./components/ContactFloatingButton";
 import WebsiteGetsTrafficButNoLeads from "./pages/Blogs/WebsiteGetsTrafficButNoLeads";
-import ShopifyWebsiteCostIndia from "./pages/blogs/ShopifyWebsiteCostIndia";
+import ShopifyWebsiteCostIndia from "./pages/Blogs/ShopifyWebsiteCostIndia";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -60,7 +60,7 @@ function App() {
           <Route path="/blog/technical-seo-checklist-for-business-websites" element={<TechnicalSEOChecklist />} /> 
           <Route path="/blog/ai-powered-web-development" element={<AIPowered />} /> 
           <Route path="/blog/Website-Gets-Traffic-But-No-Leads" element={<WebsiteGetsTrafficButNoLeads />} /> 
-          <Route path="/blog/shopify-website-development-cost-india" element={<ShopifyWebsiteCostIndia />} /> 
+          <Route path="/blog/shopify-website-development-cost-india" element={<ShopifyWebsiteCostIndia />} />
           <Route path="/blogs" element={<Blogs />} />
           <Route path="*" element={<Home />} />
         </Routes>
