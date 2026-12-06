@@ -4,6 +4,15 @@ import { Link } from "react-router-dom";
 
 const posts = [
   {
+    title: "Shopify Store Migration Guide (2026): Move Your Website Without Losing SEO or Data",
+    excerpt: "Planning to migrate your ecommerce website to Shopify? Learn how to transfer products, customers, orders, URLs and SEO settings while avoiding common migration mistakes.",
+    slug: "/blog/shopify-store-migration-guide",
+    category: "Store Migration",
+    date: "December 10, 2026",
+    read: "12 min",
+    img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1800&q=80",
+  },
+  {
     title: "Shopify Website Development Cost in India (2026): Complete Pricing Guide",
     excerpt: "Discover Shopify website development costs in India in 2026. Compare basic, professional and custom Shopify store pricing, features and additional expenses.",
     slug: "/blog/shopify-website-development-cost-india",
