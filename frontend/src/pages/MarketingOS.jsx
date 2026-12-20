@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import "../components/marketingos/MarketingOS.css";
 import { APP_URL, Reveal } from "../components/marketingos/shared";
+import dashboardImage from "../components/marketingos/dashboardImage";
 
 const FEATURES = [
   {
@@ -183,7 +184,7 @@ export default function MarketingOS() {
               <div className="mos-shot-url">MarketingOS · Overview</div>
             </div>
             <img
-              src="/images/marketingos-dashboard.png"
+              src={dashboardImage}
               alt="MarketingOS dashboard — Overview with revenue, orders, ad spend and ROAS"
               loading="lazy"
             />
