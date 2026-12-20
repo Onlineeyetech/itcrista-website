@@ -16,6 +16,7 @@ const links = [
     ],
   },
   { to: "/portfolio", label: "Portfolio" },
+  { to: "/marketingos", label: "MarketingOS" },
   {
     label: "Blogs",
     to: "/blogs"

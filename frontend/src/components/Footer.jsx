@@ -41,7 +41,8 @@ const cols = [
     { name: "About", url: "/about" },
     { name: "Blogs", url: "/blogs" },
     { name: "Contact", url: "/contact" },
-    { name: "Portfolio", url: "/portfolio" }  
+    { name: "Portfolio", url: "/portfolio" },
+    { name: "MarketingOS", url: "/marketingos" }
     
   ]
 }
@@ -93,6 +94,12 @@ export default function Footer() {
         <div className="mt-16 pt-8 border-t border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex flex-wrap items-center gap-4 text-sm text-white/50">
             <span>© {new Date().getFullYear()} ITcrista infoX. All rights reserved.</span>
+            <span className="hidden md:inline">·</span>
+            <span className="flex flex-wrap items-center gap-4">
+              <Link to="/marketingos/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
+              <Link to="/marketingos/terms" className="hover:text-white transition-colors">Terms</Link>
+              <Link to="/marketingos/data-deletion" className="hover:text-white transition-colors">Data Deletion</Link>
+            </span>
             <span className="hidden md:inline">·</span>  <span><a
   href="https://www.linkedin.com/in/rajat-bharawa/"
   target="_blank"

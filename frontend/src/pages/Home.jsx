@@ -1,5 +1,6 @@
 import Hero from "../components/sections/Hero";
 import TrustedBy from "../components/sections/TrustedBy";
+import MarketingOSSection from "../components/sections/MarketingOSSection";
 import Services from "../components/sections/Services";
 import WhyChooseUs from "../components/sections/WhyChooseUs";
 import Portfolio from "../components/sections/Portfolio";
@@ -81,6 +82,7 @@ export default function Home() {
 
     <main data-testid="home-page">
       <Hero />
+      <MarketingOSSection />
       <TrustedBy />
       <Services />
       <WhyChooseUs />

@@ -27,6 +27,8 @@ import WebsiteGetsTrafficButNoLeads from "./pages/Blogs/WebsiteGetsTrafficButNoL
 import ShopifyWebsiteCostIndia from "./pages/Blogs/ShopifyWebsiteCostIndia";
 import ShopifySpeedOptimization from "./pages/Blogs/ShopifySpeedOptimization";
 import ShopifyStoreMigration from "./pages/Blogs/ShopifyStoreMigration";
+import MarketingOS from "./pages/MarketingOS";
+import MarketingOSLegal from "./pages/MarketingOSLegal";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -66,6 +68,10 @@ function App() {
           <Route path="/blog/shopify-speed-optimization-guide" element={<ShopifySpeedOptimization />} />
           <Route path="/blog/shopify-store-migration-guide" element={<ShopifyStoreMigration />} />
           <Route path="/blogs" element={<Blogs />} />
+          <Route path="/marketingos" element={<MarketingOS />} />
+          <Route path="/marketingos/privacy" element={<MarketingOSLegal page="privacy" />} />
+          <Route path="/marketingos/terms" element={<MarketingOSLegal page="terms" />} />
+          <Route path="/marketingos/data-deletion" element={<MarketingOSLegal page="data-deletion" />} />
           <Route path="*" element={<Home />} />
         </Routes>
         <Footer />
