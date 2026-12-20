@@ -12,8 +12,8 @@ const FEATURES = [
     wide: true,
     text: "Orders, revenue, products, ad spend, campaigns, CTR and CPC sync automatically every 15 minutes. If a source is not connected, we say so — never demo numbers.",
     mini: [
-      ["Revenue", "₹2,180"],
-      ["Orders", "2"],
+      ["Revenue", "₹4,82,540"],
+      ["Orders", "1,284"],
       ["Sync", "15 min"],
     ],
   },
@@ -185,16 +185,15 @@ export default function MarketingOS() {
             </div>
             <img
               src={dashboardImage}
-              alt="MarketingOS dashboard — Overview with revenue, orders, ad spend and ROAS"
+              alt="MarketingOS sample dashboard with demo data — revenue, orders, ad spend and ROAS"
               loading="lazy"
               decoding="async"
               width="1400"
               height="875"
             />
             <figcaption className="mos-shot-cap">
-              The actual MarketingOS dashboard. Figures shown are from a live
-              connected store; your numbers sync from your own Shopify and
-              Meta accounts.
+              Sample dashboard with demo data. Your numbers sync from your
+              own Shopify and Meta accounts.
             </figcaption>
           </figure>
         </Reveal>

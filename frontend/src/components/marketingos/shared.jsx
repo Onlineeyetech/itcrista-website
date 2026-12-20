@@ -153,9 +153,9 @@ export function DashboardPreview({ variant = "home" }) {
             <i style={{ background: "#34D399" }} />
           </div>
           <div className="mos-dash-title">
-            Marketing<span>OS</span> · {isPage ? "Agency Suite" : "Overview"}
+            Marketing<span>OS</span> · Demo Store
           </div>
-          <div className="mos-live">● LIVE SYNC{isPage ? " · 15 MIN" : ""}</div>
+          <div className="mos-live">● DEMO DATA{isPage ? " · 15 MIN" : ""}</div>
         </div>
         <div className="mos-dash-body">
           <div className="mos-side">
@@ -169,23 +169,23 @@ export function DashboardPreview({ variant = "home" }) {
             <div className="mos-kpis">
               <div className="mos-kpi">
                 <small>Revenue</small>
-                <b><Counter end={2180} prefix="₹" /></b>
-                <em>▲ live from Shopify</em>
+                <b><Counter end={482540} prefix="₹" /></b>
+                <em>▲ 18.4% vs last month</em>
               </div>
               <div className="mos-kpi">
                 <small>Orders</small>
-                <b><Counter end={2} /></b>
+                <b><Counter end={1284} /></b>
                 <em>{isPage ? "COD + Prepaid split" : "COD + Prepaid"}</em>
               </div>
               <div className="mos-kpi">
                 <small>Ad Spend</small>
-                <b><Counter end={0} prefix="₹" /></b>
-                <em>Meta connected</em>
+                <b><Counter end={96300} prefix="₹" /></b>
+                <em>Blended ROAS 5.01x</em>
               </div>
               {isPage && (
                 <div className="mos-kpi">
                   <small>Products</small>
-                  <b><Counter end={3} /></b>
+                  <b><Counter end={48} /></b>
                   <em>Stock alerts on</em>
                 </div>
               )}
@@ -233,12 +233,12 @@ export function DashboardPreview({ variant = "home" }) {
                 </div>
                 <div className="mos-rows">
                   <div className="mos-row">
-                    <span>Order <b>#1001</b> · COD</span>
-                    <span><b>₹1,635</b> &nbsp;<span className="mos-badge">PAID</span></span>
+                    <span>Order <b>#2840</b> · COD</span>
+                    <span><b>₹2,998</b> &nbsp;<span className="mos-badge">PAID</span></span>
                   </div>
                   <div className="mos-row">
-                    <span>Order <b>#1002</b> · Prepaid</span>
-                    <span><b>₹545</b> &nbsp;<span className="mos-badge">FULFILLED</span></span>
+                    <span>Order <b>#2841</b> · Prepaid</span>
+                    <span><b>₹1,499</b> &nbsp;<span className="mos-badge">FULFILLED</span></span>
                   </div>
                 </div>
               </>
@@ -249,7 +249,7 @@ export function DashboardPreview({ variant = "home" }) {
 
       <div className="mos-float mos-f-roas" ref={setFloat(0)}>
         <small>Blended ROAS</small>
-        <b>Live</b>
+        <b>5.01x</b>
         <em>Revenue ÷ Ad Spend</em>
       </div>
       {isPage ? (
@@ -261,7 +261,7 @@ export function DashboardPreview({ variant = "home" }) {
       ) : (
         <div className="mos-float mos-f-cod" ref={setFloat(1)}>
           <small>COD / RTO</small>
-          <b>Tracked</b>
+          <b>6.2% RTO</b>
           <em>Loss estimate included</em>
         </div>
       )}

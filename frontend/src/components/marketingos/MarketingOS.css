@@ -26,7 +26,7 @@
 }
 .mos-page {
   /* Same background as the rest of itcrista.in — plain navy, no extra
-     glow orbs or light beams (Rajat's direction for the product page). */
+     glow orbs or light beams (product page direction). */
   background: #071120;
   padding-top: clamp(112px, 14vw, 152px);
 }
