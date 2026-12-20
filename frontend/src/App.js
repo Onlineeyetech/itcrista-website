@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, lazy, Suspense } from "react";
 import "./App.css";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar";
@@ -27,8 +27,11 @@ import WebsiteGetsTrafficButNoLeads from "./pages/Blogs/WebsiteGetsTrafficButNoL
 import ShopifyWebsiteCostIndia from "./pages/Blogs/ShopifyWebsiteCostIndia";
 import ShopifySpeedOptimization from "./pages/Blogs/ShopifySpeedOptimization";
 import ShopifyStoreMigration from "./pages/Blogs/ShopifyStoreMigration";
-import MarketingOS from "./pages/MarketingOS";
-import MarketingOSLegal from "./pages/MarketingOSLegal";
+// Code-split: MarketingOS product/legal pages (incl. the dashboard image
+// and MarketingOS.css) load only on /marketingos* routes, keeping them out
+// of the main bundle every visitor downloads on first load.
+const MarketingOS = lazy(() => import("./pages/MarketingOS"));
+const MarketingOSLegal = lazy(() => import("./pages/MarketingOSLegal"));
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -44,6 +47,7 @@ function App() {
       <BrowserRouter>
         <ScrollToTop />
         <Navbar />
+        <Suspense fallback={<div style={{ minHeight: "60vh" }} aria-hidden="true" />}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/services" element={<Services />} />
@@ -74,6 +78,7 @@ function App() {
           <Route path="/marketingos/data-deletion" element={<MarketingOSLegal page="data-deletion" />} />
           <Route path="*" element={<Home />} />
         </Routes>
+        </Suspense>
         <Footer />
    <ContactFloatingButton />   {/* ← add this line */}
       </BrowserRouter>

@@ -187,6 +187,9 @@ export default function MarketingOS() {
               src={dashboardImage}
               alt="MarketingOS dashboard — Overview with revenue, orders, ad spend and ROAS"
               loading="lazy"
+              decoding="async"
+              width="1400"
+              height="875"
             />
             <figcaption className="mos-shot-cap">
               The actual MarketingOS dashboard. Figures shown are from a live

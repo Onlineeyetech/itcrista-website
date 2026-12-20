@@ -20,6 +20,9 @@
     radial-gradient(800px 500px at 8% 10%, rgba(6, 182, 212, 0.22), transparent 60%),
     linear-gradient(180deg, #081426, #071120 55%, #050d1a);
   padding: clamp(64px, 9vw, 96px) 0;
+  /* Below the hero: skip rendering/animation work until near viewport. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 880px;
 }
 .mos-page {
   /* Same background as the rest of itcrista.in — plain navy, no extra

@@ -1,6 +1,11 @@
+import { lazy, Suspense } from "react";
 import Hero from "../components/sections/Hero";
 import TrustedBy from "../components/sections/TrustedBy";
-import MarketingOSSection from "../components/sections/MarketingOSSection";
+// Code-split: the below-the-hero MarketingOS section (and its CSS) loads
+// in a separate chunk so it does not block the home page's first paint.
+const MarketingOSSection = lazy(
+  () => import("../components/sections/MarketingOSSection")
+);
 import Services from "../components/sections/Services";
 import WhyChooseUs from "../components/sections/WhyChooseUs";
 import Portfolio from "../components/sections/Portfolio";
@@ -82,7 +87,16 @@ export default function Home() {
 
     <main data-testid="home-page">
       <Hero />
-      <MarketingOSSection />
+      <Suspense
+        fallback={
+          <div
+            aria-hidden="true"
+            style={{ minHeight: "min(880px, 150vw)", background: "#071120" }}
+          />
+        }
+      >
+        <MarketingOSSection />
+      </Suspense>
       <TrustedBy />
       <Services />
       <WhyChooseUs />
