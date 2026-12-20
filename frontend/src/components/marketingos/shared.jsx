@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-export const APP_URL =
-  "https://marketingos-rajatbharawa-5910s-projects.vercel.app/";
+export const APP_URL = "https://marketingos.itcrista.in/";
 
 const reducedMotion = () =>
   typeof window !== "undefined" &&
