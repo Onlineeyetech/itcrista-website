@@ -4,21 +4,23 @@ import "../components/marketingos/MarketingOS.css";
 import { Reveal } from "../components/marketingos/shared";
 
 const CONTACT = "admin@itcrista.in";
-const UPDATED = "20 December 2026";
+const UPDATED = "23 December 2026";
 
 const PAGES = {
   privacy: {
     title: "Privacy Policy",
     path: "/marketingos/privacy",
     intro:
-      "This Privacy Policy explains what data MarketingOS (operated by ITcrista infoX, “we”, “us”) collects, why we collect it, and the choices you have. MarketingOS is a dashboard for agencies and their clients that connects a Shopify store and Meta advertising account to show revenue, ad spend, ROAS, COD/RTO and profit reporting.",
+      "This Privacy Policy explains what data MarketingOS (operated by ITcrista infoX, “we”, “us”) collects, why we collect it, and the choices you have. MarketingOS is a dashboard for agencies, their clients and single store owners that connects a Shopify or WooCommerce store, a Meta advertising account and Google services to show revenue, ad spend, ROAS, COD/RTO and profit reporting.",
     sections: [
       {
         h: "Data we collect",
         body: [
           "Account data: your name, email address, hashed password, workspace name and role (agency admin, team member or client).",
-          "Shopify store data (read-only): orders, order totals, payment and fulfilment status, refunds, products and inventory levels from stores you connect. We request read access only; MarketingOS does not change your store, prices or orders in Shopify.",
-          "Meta advertising data (read-only): ad account name and ID, campaign names, spend, impressions, clicks, CTR, CPC and conversion metrics for ad accounts you connect, using the ads_read permission. We do not create, edit or pause your ads.",
+          "Shopify and WooCommerce store data: orders, order totals, payment and fulfilment status, refunds, products, inventory levels and, where the connected platform provides it, traffic and checkout data from stores you connect. MarketingOS reads this data for reporting. The only changes it makes in your store are actions you explicitly take in MarketingOS, such as marking an order fulfilled or paid, where your connection permits it.",
+          "Meta advertising data (read-only): ad account name and ID, campaign, ad set and ad names, ad status, creative thumbnails, headlines and primary text, spend, impressions, reach, frequency, clicks, CTR, CPC, CPM and conversion metrics for ad accounts you connect, using the ads_read permission. We also receive your basic public profile (name and profile ID) through public_profile to identify the connecting account. We do not create, edit or pause your ads.",
+          "Google data (read-only, if you connect it): Google Analytics sessions, users and conversions, Search Console clicks, impressions and queries, and Google Ads spend and campaign metrics for the properties, sites and accounts you select.",
+          "Creative and support data you provide: creative files or links, folders, comments and approval decisions in Creative Hub, ad launch drafts you prepare, and messages you send to MarketingOS support.",
           "Workspace data you enter: client and team invites, CRM leads, finance cost settings (such as product cost and shipping percentages), report settings and notification preferences.",
           "Technical data: basic logs needed to run and secure the service, such as sync timestamps and error records. We do not use advertising trackers inside the MarketingOS app.",
         ],
@@ -33,14 +35,14 @@ const PAGES = {
       {
         h: "Access tokens and security",
         body: [
-          "Shopify credentials and Meta access tokens are stored encrypted on our server and are never shown in the browser, in reports, or to other workspaces. Each workspace is isolated: a client login can only see its own workspace data, and agency team access is controlled by role.",
-          "You can disconnect Shopify or Meta at any time from the Integrations page, which deletes the stored credential or token for that workspace.",
+          "Shopify and WooCommerce credentials, Meta access tokens and Google refresh tokens are stored encrypted on our server and are never shown in the browser, in reports, or to other workspaces. Each workspace is isolated: a client login can only see its own workspace data, a single store owner sees only their own store, and agency team access is controlled by role.",
+          "You can disconnect Shopify, WooCommerce, Meta or Google at any time from the Integrations page, which deletes the stored credential or token for that workspace.",
         ],
       },
       {
         h: "Service providers",
         body: [
-          "We use infrastructure providers to host the application and database and to send email (for example, cloud hosting, a managed Postgres database and a transactional email provider). They process data only to provide those services to us. Data may be processed in data centres outside India.",
+          "We use Supabase (managed Postgres database), Railway (application server), Vercel (website and app hosting) and Resend (transactional email) to run MarketingOS. They process data only to provide those services to us, and we do not sell or share your data with anyone else. Data may be processed in data centres outside India, including the United States.",
         ],
       },
       {
@@ -80,7 +82,7 @@ const PAGES = {
       {
         h: "The service",
         body: [
-          "MarketingOS is a reporting dashboard that connects your Shopify store and Meta advertising account (read-only) and presents revenue, orders, ad spend, ROAS, COD/RTO, estimated profit, alerts and daily reports. Features may evolve; we will not remove a core paid feature without notice.",
+          "MarketingOS is a reporting dashboard that connects your Shopify or WooCommerce store, Meta advertising account (read-only) and Google services, and presents revenue, orders, ad spend, ROAS, COD/RTO, estimated profit, creative performance, alerts and daily reports. It also lets you prepare ad launch drafts and review creatives; it does not publish ads to Meta. Features may evolve; we will not remove a core paid feature without notice.",
         ],
       },
       {
@@ -104,7 +106,7 @@ const PAGES = {
       {
         h: "Data accuracy",
         body: [
-          "Metrics come from Shopify and Meta and are refreshed automatically, typically every 15 minutes. Figures such as blended ROAS, estimated profit, RTO loss and forecasts are estimates based on the data and cost settings you provide; they are not financial advice and may differ from platform-reported figures. Always verify important decisions against your store and ad account.",
+          "Metrics come from Shopify, WooCommerce, Meta and Google and are refreshed automatically, typically every 15 minutes. Figures such as blended ROAS, estimated profit, RTO loss and forecasts are estimates based on the data and cost settings you provide; they are not financial advice and may differ from platform-reported figures. Always verify important decisions against your store and ad account.",
         ],
       },
       {
@@ -148,7 +150,7 @@ const PAGES = {
       {
         h: "Disconnect a store or ad account",
         body: [
-          "In MarketingOS, open Integrations and choose Disconnect for Shopify or Meta. This immediately deletes the stored credential or access token for that workspace and stops further syncing. Previously synced orders, products and ad metrics remain in your reports until you ask us to delete the workspace data.",
+          "In MarketingOS, open Integrations and choose Disconnect for Shopify, WooCommerce, Meta or Google. This immediately deletes the stored credential or access token for that workspace and stops further syncing. Previously synced orders, products and ad metrics remain in your reports until you ask us to delete the workspace data.",
         ],
       },
       {
@@ -161,7 +163,7 @@ const PAGES = {
       {
         h: "What we delete and when",
         body: [
-          "Within 30 days of a verified request we delete: account profile and login, workspace memberships and invites, stored Shopify credentials and Meta tokens, synced orders, products and advertising metrics, CRM leads, finance settings, reports, notifications and logs tied to the deleted workspace or account.",
+          "Within 30 days of a verified request we delete: account profile and login, workspace memberships and invites, stored Shopify and WooCommerce credentials, Meta tokens and Google refresh tokens, synced orders, products, advertising metrics and Google metrics, creative files, comments and approvals, ad launch drafts, support messages, CRM leads, finance settings, reports, notifications and logs tied to the deleted workspace or account.",
           "Encrypted backups are overwritten on their normal cycle, no later than 90 days after deletion. We may retain minimal records where required by law, such as billing records.",
         ],
       },
