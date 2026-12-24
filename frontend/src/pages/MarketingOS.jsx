@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import "../components/marketingos/MarketingOS.css";
@@ -68,7 +68,8 @@ const STEPS = [
 const PLANS = [
   {
     name: "Starter",
-    price: "₹999",
+    monthlyPrice: "₹999",
+    yearlyPrice: "₹9,990",
     features: [
       "1 client workspace",
       "Shopify + Meta connect",
@@ -79,7 +80,8 @@ const PLANS = [
   },
   {
     name: "Growth",
-    price: "₹2,499",
+    monthlyPrice: "₹2,499",
+    yearlyPrice: "₹24,990",
     hot: true,
     features: [
       "5 client workspaces",
@@ -92,9 +94,10 @@ const PLANS = [
   },
   {
     name: "Agency",
-    price: "₹4,999",
+    monthlyPrice: "₹4,999",
+    yearlyPrice: "₹49,990",
     features: [
-      "Unlimited workspaces",
+      "20 client workspaces",
       "Everything in Growth",
       "White-label PDF reports",
       "Team roles & permissions",
@@ -124,6 +127,7 @@ const FAQS = [
 ];
 
 export default function MarketingOS() {
+  const [billingCycle, setBillingCycle] = useState("monthly");
   return (
     <main className="mos-page" data-testid="marketingos-page">
       <Helmet>
@@ -265,7 +269,26 @@ export default function MarketingOS() {
           </h2>
           <p className="mos-lead">
             Start with a 14-day free trial on any plan. No card required.
+            Prices are plus GST. Yearly billing gives you 2 months free.
           </p>
+          <div className="mos-billing-toggle" role="group" aria-label="Billing period">
+            <button
+              type="button"
+              className={billingCycle === "monthly" ? "mos-billing-active" : ""}
+              aria-pressed={billingCycle === "monthly"}
+              onClick={() => setBillingCycle("monthly")}
+            >
+              Monthly
+            </button>
+            <button
+              type="button"
+              className={billingCycle === "yearly" ? "mos-billing-active" : ""}
+              aria-pressed={billingCycle === "yearly"}
+              onClick={() => setBillingCycle("yearly")}
+            >
+              Yearly · 2 months free
+            </button>
+          </div>
         </Reveal>
         <Reveal className="mos-plans">
           {PLANS.map((plan) => (
@@ -273,9 +296,12 @@ export default function MarketingOS() {
               {plan.hot && <div className="mos-tag">MOST POPULAR</div>}
               <small>{plan.name}</small>
               <div className="mos-price">
-                {plan.price}
-                <span> /month</span>
+                {billingCycle === "monthly" ? plan.monthlyPrice : plan.yearlyPrice}
+                <span> /{billingCycle === "monthly" ? "month" : "year"} + GST</span>
               </div>
+              {billingCycle === "yearly" && (
+                <div className="mos-saving">Pay for 10 months, get 12</div>
+              )}
               <ul>
                 {plan.features.map((f) => (
                   <li key={f}>{f}</li>
@@ -289,7 +315,9 @@ export default function MarketingOS() {
         </Reveal>
         <div className="mos-note">
           Online billing is being rolled out — start your free trial today and
-          we will notify you before any charge.
+          we will notify you before any charge. When the trial or a plan ends,
+          your dashboard becomes read-only; your data is never deleted, and
+          full access returns immediately when a plan is activated.
         </div>
       </section>
 

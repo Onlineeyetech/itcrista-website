@@ -321,6 +321,19 @@
 .mos-step p { color: var(--mos-mut); font-size: 14.5px; line-height: 1.66; margin-top: 9px; }
 .mos-arrow { align-self: center; font-size: 25px; color: rgba(56, 189, 248, 0.75); font-weight: 900; }
 
+.mos-billing-toggle {
+  margin: 30px auto 0; width: fit-content; max-width: 100%; display: flex; gap: 6px;
+  padding: 6px; border-radius: 999px; border: 1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.045);
+}
+.mos-billing-toggle button {
+  border: 0; border-radius: 999px; padding: 11px 20px; background: transparent;
+  color: rgba(248,250,252,.72); font: inherit; font-size: 14px; font-weight: 800; cursor: pointer;
+}
+.mos-billing-toggle button.mos-billing-active {
+  color: #fff; background: linear-gradient(92deg, var(--mos-cyan), var(--mos-blue), var(--mos-purple));
+}
+.mos-saving { margin-top: 8px; color: #34d399; font-size: 14px; font-weight: 800; }
 .mos-plans { margin-top: 58px; display: flex; gap: 19px; align-items: stretch; }
 .mos-plan {
   flex: 1; min-width: 0; position: relative; border-radius: 24px; padding: 36px 32px;
