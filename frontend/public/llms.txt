@@ -7,6 +7,13 @@
 - **E-commerce Solutions:** End-to-end development for online brands and businesses.
 - **API Integrations:** Seamless third-party app and tool connections for Shopify.
 
+## MarketingOS
+MarketingOS is a marketing analytics dashboard for agencies and online store owners. It connects a user's own Shopify store, Meta ads, Google Analytics (GA4) and Google Search Console accounts with read-only access to show revenue, ad spend, ROAS, traffic and search performance in one place, with daily reports. Google user data is never sold or shared, and users can disconnect Google at any time. MarketingOS is a reporting tool and does not create images or media.
+- [MarketingOS](https://itcrista.in/marketingos) - Product page
+- [MarketingOS Privacy Policy](https://itcrista.in/marketingos/privacy)
+- [MarketingOS Terms of Service](https://itcrista.in/marketingos/terms)
+- [MarketingOS Data Deletion](https://itcrista.in/marketingos/data-deletion)
+
 ## Key Resources
 - [Home](https://itcrista.in) - Main portfolio and business overview.
 - [Services](https://itcrista.in/services) - Detailed list of our development offerings.

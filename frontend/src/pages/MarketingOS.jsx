@@ -134,7 +134,7 @@ export default function MarketingOS() {
         <title>MarketingOS by ITcrista — Shopify + Meta Ads Dashboard</title>
         <meta
           name="description"
-          content="MarketingOS connects your Shopify store and Meta ads into one live dashboard — revenue, ad spend, ROAS, COD/RTO and true profit, refreshed every 15 minutes with a professional daily report."
+          content="MarketingOS is a marketing analytics dashboard for agencies and store owners. It connects your Shopify store, Meta ads, Google Analytics (GA4) and Google Search Console with read-only access — revenue, ad spend, ROAS, traffic and search performance in one place, with daily reports. Google data is never sold or shared."
         />
         <link rel="canonical" href="https://itcrista.in/marketingos" />
       </Helmet>
@@ -169,7 +169,7 @@ export default function MarketingOS() {
             14-day free trial · No card required · Cancel anytime
           </div>
           <div className="mos-chips">
-            {["Shopify", "Meta Ads", "Daily PDF Report", "Client Workspaces"].map((c) => (
+            {["Shopify", "Meta Ads", "Google Analytics", "Search Console", "Daily PDF Report", "Client Workspaces"].map((c) => (
               <span className="mos-chip" key={c}>
                 <i>◆</i>
                 {c}
@@ -318,6 +318,61 @@ export default function MarketingOS() {
           we will notify you before any charge. When the trial or a plan ends,
           your dashboard becomes read-only; your data is never deleted, and
           full access returns immediately when a plan is activated.
+        </div>
+      </section>
+
+      <section className="mos-wrap mos-block" id="google-data">
+        <Reveal>
+          <div className="mos-eyebrow">Google Analytics &amp; Search Console</div>
+          <h2>
+            Your Google data,
+            <br />
+            <span className="mos-grad">read-only and private.</span>
+          </h2>
+          <p className="mos-lead">
+            MarketingOS is a marketing analytics dashboard for agencies and
+            online store owners. When you choose to connect Google, we request
+            read-only access to Google Analytics (GA4) and Google Search
+            Console only — so your traffic and search performance sit beside
+            your store revenue and ad spend in one place.
+          </p>
+        </Reveal>
+        <Reveal className="mos-faq">
+          <div className="mos-q">
+            <b>What we read</b>
+            <p>
+              You select exactly which GA4 property and which verified Search
+              Console site to connect. We display your own sessions, users and
+              revenue from Analytics, and clicks, impressions, click-through
+              rate, average position and top search queries from Search
+              Console — inside your private workspace and the reports you
+              generate.
+            </p>
+          </div>
+          <div className="mos-q">
+            <b>What we never do</b>
+            <p>
+              MarketingOS never creates, edits or deletes your Analytics or
+              Search Console data or settings. Your Google data is never sold,
+              never used for advertising or profiling, and never shared with
+              other users. MarketingOS is a reporting tool — it does not
+              create images or media of any kind.
+            </p>
+          </div>
+          <div className="mos-q">
+            <b>You stay in control</b>
+            <p>
+              Disconnect Google at any time from Integrations in MarketingOS
+              and the stored connection is deleted. You can also remove
+              MarketingOS from your Google Account third-party access settings
+              whenever you like.
+            </p>
+          </div>
+        </Reveal>
+        <div className="mos-legal-links" style={{ justifyContent: "center" }}>
+          <Link className="mos-chip" to="/marketingos/privacy">Privacy Policy</Link>
+          <Link className="mos-chip" to="/marketingos/terms">Terms of Service</Link>
+          <Link className="mos-chip" to="/marketingos/data-deletion">Data Deletion</Link>
         </div>
       </section>
 
