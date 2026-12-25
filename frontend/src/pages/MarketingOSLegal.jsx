@@ -4,7 +4,7 @@ import "../components/marketingos/MarketingOS.css";
 import { Reveal } from "../components/marketingos/shared";
 
 const CONTACT = "admin@itcrista.in";
-const UPDATED = "23 December 2026";
+const UPDATED = "25 December 2026";
 
 const PAGES = {
   privacy: {
@@ -19,7 +19,7 @@ const PAGES = {
           "Account data: your name, email address, hashed password, workspace name and role (agency admin, team member or client).",
           "Shopify and WooCommerce store data: orders, order totals, payment and fulfilment status, refunds, products, inventory levels and, where the connected platform provides it, traffic and checkout data from stores you connect. MarketingOS reads this data for reporting. The only changes it makes in your store are actions you explicitly take in MarketingOS, such as marking an order fulfilled or paid, where your connection permits it.",
           "Meta advertising data (read-only): ad account name and ID, campaign, ad set and ad names, ad status, creative thumbnails, headlines and primary text, spend, impressions, reach, frequency, clicks, CTR, CPC, CPM and conversion metrics for ad accounts you connect, using the ads_read permission. We also receive your basic public profile (name and profile ID) through public_profile to identify the connecting account. We do not create, edit or pause your ads.",
-          "Google data (read-only, if you connect it): Google Analytics sessions, users and conversions, Search Console clicks, impressions and queries, and Google Ads spend and campaign metrics for the properties, sites and accounts you select.",
+          "Google data (read-only, if you connect it): Google Analytics (GA4) sessions, users and conversions for the GA4 property you select, and Google Search Console clicks, impressions, click-through rate, average position and top search queries and pages for the verified site you select. MarketingOS requests only the read-only Google Analytics and Search Console permissions; it does not request Google Ads access.",
           "Creative and support data you provide: creative files or links, folders, comments and approval decisions in Creative Hub, ad launch drafts you prepare, and messages you send to MarketingOS support.",
           "Workspace data you enter: client and team invites, CRM leads, finance cost settings (such as product cost and shipping percentages), report settings and notification preferences.",
           "Technical data: basic logs needed to run and secure the service, such as sync timestamps and error records. We do not use advertising trackers inside the MarketingOS app.",
@@ -30,6 +30,14 @@ const PAGES = {
         body: [
           "To provide the dashboard, sync your connected store and ad data (automatically every 15 minutes and on demand), calculate metrics such as blended ROAS and estimated profit, generate daily reports and PDF downloads, and send in-app notifications and account emails such as invites and password resets.",
           "We do not sell your data. We do not use your store or advertising data to advertise to your customers.",
+        ],
+      },
+      {
+        h: "Google user data and Limited Use",
+        body: [
+          "When you connect Google, MarketingOS uses your Google Analytics and Search Console data only to display your own traffic and search performance inside your private MarketingOS workspace and in reports you generate. You choose exactly which GA4 property and which verified Search Console site to connect. MarketingOS never creates, edits or deletes Google Analytics or Search Console data or settings.",
+          "MarketingOS's use of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements. Google user data is never sold, never used for advertising or profiling, never used to train artificial intelligence models, and never shared with other users or third parties except the service providers listed below, who process it only to run MarketingOS. No human at MarketingOS reads your Google data except with your explicit consent for support, for security purposes, or where required by law.",
+          "You can disconnect Google at any time from the Integrations page in MarketingOS, which deletes the stored Google refresh token, or remove MarketingOS from your Google Account third-party access settings. Synced Google metrics are deleted when you delete your workspace or account, as described in our Data Deletion page.",
         ],
       },
       {
@@ -171,6 +179,12 @@ const PAGES = {
         h: "Facebook and Meta data",
         body: [
           "If you connected Facebook, you can also remove MarketingOS from your Facebook settings under Settings → Apps and Websites. Removing the app there revokes Meta's permission; email us as above if you also want the data already synced into MarketingOS deleted.",
+        ],
+      },
+      {
+        h: "Google data",
+        body: [
+          "If you connected Google, disconnecting Google in Integrations deletes the stored Google refresh token and stops further syncing of Google Analytics and Search Console data. You can also remove MarketingOS from your Google Account under Security → Third-party access. Email us as above if you also want the Google metrics already synced into MarketingOS deleted.",
         ],
       },
       {
