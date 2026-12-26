@@ -71,12 +71,13 @@ const PLANS = [
     monthlyPrice: "₹999",
     features: [
       "1 workspace — store, service business or client",
+      "All features included",
       "Shopify & WooCommerce sync, refreshed every 15 minutes",
       "Meta Ads + Google Analytics & Search Console",
       "Sales, Orders, Returns & true-profit Finance",
       "Profit Leak Detector — leaks priced in ₹",
       "Service leads pipeline with CPL tracking",
-      "Swipe File (25 saved ads) + Brief Builder",
+      "Unlimited Swipe File + Brief Builder",
       "Daily report by email + PDF",
       "AI Advisor & in-app support",
     ],
@@ -86,12 +87,12 @@ const PLANS = [
     monthlyPrice: "₹3,999",
     hot: true,
     features: [
-      "Everything in Starter, plus:",
+      "All features included",
       "5 client workspaces",
       "Agency Command Center — every client on one screen",
       "White-label client reports with your logo",
       "Budget pacing, smart alerts & morning digest",
-      "Unlimited Swipe File saves",
+      "Agency branding on reports & emails",
       "Top Creatives + custom report builder",
       "Competitor Tracker + Theme Comparison",
       "Team roles & client invites",
@@ -101,13 +102,13 @@ const PLANS = [
     name: "Agency",
     monthlyPrice: "₹8,999",
     features: [
-      "Everything in Growth, plus:",
+      "All features included",
       "20 client workspaces",
       "Store + service clients together",
       "Report tracker — sent, due & overdue",
       "Agency branding on reports & emails",
       "Client comparison & sales forecast",
-      "All features included",
+      "Command Center across all 20 clients",
     ],
   },
 ];
@@ -272,8 +273,7 @@ export default function MarketingOS() {
             <span className="mos-grad">grow with you</span>
           </h2>
           <p className="mos-lead">
-            Start with a 14-day free trial on any plan. No card required.
-            Prices are plus GST, billed monthly.
+            All features included on every plan — plans differ only by workspace count. Start with a 14-day free trial, no card required. Prices are plus GST, billed monthly.
           </p>
           </Reveal>
         <Reveal className="mos-plans">
