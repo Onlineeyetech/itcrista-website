@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import "../components/marketingos/MarketingOS.css";
@@ -69,40 +69,45 @@ const PLANS = [
   {
     name: "Starter",
     monthlyPrice: "₹999",
-    yearlyPrice: "₹9,990",
     features: [
-      "1 client workspace",
-      "Shopify + Meta connect",
-      "Daily report & PDF",
-      "COD / RTO tracking",
-      "Email support",
+      "1 workspace — store, service business or client",
+      "Shopify & WooCommerce sync, refreshed every 15 minutes",
+      "Meta Ads + Google Analytics & Search Console",
+      "Sales, Orders, Returns & true-profit Finance",
+      "Profit Leak Detector — leaks priced in ₹",
+      "Service leads pipeline with CPL tracking",
+      "Swipe File (25 saved ads) + Brief Builder",
+      "Daily report by email + PDF",
+      "AI Advisor & in-app support",
     ],
   },
   {
     name: "Growth",
-    monthlyPrice: "₹2,499",
-    yearlyPrice: "₹24,990",
+    monthlyPrice: "₹3,999",
     hot: true,
     features: [
+      "Everything in Starter, plus:",
       "5 client workspaces",
-      "Everything in Starter",
-      "True-profit calculator",
-      "Stock & anomaly alerts",
-      "CRM & client comparison",
-      "Priority support",
+      "Agency Command Center — every client on one screen",
+      "White-label client reports with your logo",
+      "Budget pacing, smart alerts & morning digest",
+      "Unlimited Swipe File saves",
+      "Top Creatives + custom report builder",
+      "Competitor Tracker + Theme Comparison",
+      "Team roles & client invites",
     ],
   },
   {
     name: "Agency",
-    monthlyPrice: "₹4,999",
-    yearlyPrice: "₹49,990",
+    monthlyPrice: "₹8,999",
     features: [
+      "Everything in Growth, plus:",
       "20 client workspaces",
-      "Everything in Growth",
-      "White-label PDF reports",
-      "Team roles & permissions",
-      "Sales forecast",
-      "Dedicated support",
+      "Store + service clients together",
+      "Report tracker — sent, due & overdue",
+      "Agency branding on reports & emails",
+      "Client comparison & sales forecast",
+      "All features included",
     ],
   },
 ];
@@ -127,7 +132,6 @@ const FAQS = [
 ];
 
 export default function MarketingOS() {
-  const [billingCycle, setBillingCycle] = useState("monthly");
   return (
     <main className="mos-page" data-testid="marketingos-page">
       <Helmet>
@@ -152,10 +156,10 @@ export default function MarketingOS() {
             <span className="mos-grad">Every single morning.</span>
           </h1>
           <p>
-            MarketingOS connects your Shopify store and Meta ads into one live
-            dashboard — revenue, ad spend, ROAS, COD/RTO and true profit,
-            refreshed every 15 minutes. Built for agencies and the clients
-            they serve.
+            Ads, sales and leads — one clear view. MarketingOS connects your
+            store, Meta ads and leads into one live dashboard — revenue, ad
+            spend, ROAS, COD/RTO, CPL and true profit, refreshed every 15
+            minutes. Built for agencies, online stores and service businesses.
           </p>
           <div className="mos-btns">
             <a className="mos-btn" href={APP_URL}>
@@ -269,39 +273,18 @@ export default function MarketingOS() {
           </h2>
           <p className="mos-lead">
             Start with a 14-day free trial on any plan. No card required.
-            Prices are plus GST. Yearly billing gives you 2 months free.
+            Prices are plus GST, billed monthly.
           </p>
-          <div className="mos-billing-toggle" role="group" aria-label="Billing period">
-            <button
-              type="button"
-              className={billingCycle === "monthly" ? "mos-billing-active" : ""}
-              aria-pressed={billingCycle === "monthly"}
-              onClick={() => setBillingCycle("monthly")}
-            >
-              Monthly
-            </button>
-            <button
-              type="button"
-              className={billingCycle === "yearly" ? "mos-billing-active" : ""}
-              aria-pressed={billingCycle === "yearly"}
-              onClick={() => setBillingCycle("yearly")}
-            >
-              Yearly · 2 months free
-            </button>
-          </div>
-        </Reveal>
+          </Reveal>
         <Reveal className="mos-plans">
           {PLANS.map((plan) => (
             <div className={`mos-plan${plan.hot ? " mos-plan-hot" : ""}`} key={plan.name}>
               {plan.hot && <div className="mos-tag">MOST POPULAR</div>}
               <small>{plan.name}</small>
               <div className="mos-price">
-                {billingCycle === "monthly" ? plan.monthlyPrice : plan.yearlyPrice}
-                <span> /{billingCycle === "monthly" ? "month" : "year"} + GST</span>
+                {plan.monthlyPrice}
+                <span> /month + GST</span>
               </div>
-              {billingCycle === "yearly" && (
-                <div className="mos-saving">Pay for 10 months, get 12</div>
-              )}
               <ul>
                 {plan.features.map((f) => (
                   <li key={f}>{f}</li>
