@@ -8,28 +8,38 @@ import slideImages from "../components/marketingos/slideImages";
 const SLIDES = [
   {
     name: "Command Center",
-    alt: "MarketingOS Command Center with demo data — client health, revenue, ROAS and alerts for every workspace",
+    headline: "Every client. One screen. Zero guessing.",
+    line: "Command Center shows each client's revenue, ROAS, profit leaks and urgent alerts together — so your morning starts with exactly who needs attention.",
+    alt: "Real MarketingOS Command Center screen with labelled demo data",
     caption: "Command Center — every client, revenue, ROAS and risk on one screen.",
   },
   {
     name: "Top Creatives",
-    alt: "MarketingOS Top Creatives with demo data — winning and losing ads with spend and ROAS",
-    caption: "Top Creatives — see which ads are winning, losing or getting tired.",
+    headline: "See which ads earn. Cut which ads burn.",
+    line: "Top Creatives ranks every photo and video ad by spend, ROAS and purchases, compares the previous period, and flags winners, losers and tired creatives.",
+    alt: "Real MarketingOS Top Creatives screen with labelled demo data",
+    caption: "Top Creatives — winning, losing and fatiguing ads, priced by ROAS.",
   },
   {
     name: "Swipe File",
-    alt: "MarketingOS Swipe File with demo data — saved ads with hooks, tags and briefs",
-    caption: "Swipe File — save winning ads and turn them into briefs in one click.",
+    headline: "Save winning ads. Brief your team in one click.",
+    line: "Swipe File stores competitor ads you save yourself, tags why they work, and turns any of them into a ready brief your designer can shoot from.",
+    alt: "Real MarketingOS Swipe File screen with labelled demo data",
+    caption: "Swipe File — saved ads with hooks, tags and briefs.",
   },
   {
     name: "Profit Leak Detector",
-    alt: "MarketingOS Profit Leak Detector with demo data — COD RTO, low-stock ads and weak creatives priced in rupees",
+    headline: "Find the leaks. Priced in rupees.",
+    line: "Profit Leak Detector prices RTO, unconfirmed COD, refunds, discounts and stock-outs in rupees — with one clear fix for every leak it finds.",
+    alt: "Real MarketingOS Profit Leak Detector screen with labelled demo data",
     caption: "Profit Leak Detector — every leak priced in rupees, with the fix.",
   },
   {
     name: "White-label Report",
-    alt: "MarketingOS white-label client report with demo data — your agency logo, PDF and email",
-    caption: "White-label Report — client-ready PDF and email with your logo.",
+    headline: "Client reports with your logo, not ours.",
+    line: "Set your agency name, logo and brand colour once — every client report PDF and email carries your brand, ready to send in one click.",
+    alt: "Real MarketingOS white-label branding screen with Demo Store preview",
+    caption: "White-label Report — your logo on every client PDF and email.",
   },
 ];
 
@@ -50,92 +60,113 @@ function FeatureSlider() {
 
   const go = (i) => setIndex((i + SLIDES.length) % SLIDES.length);
 
+  const slide = SLIDES[index];
   return (
-    <figure
-      className="mos-shot"
+    <div
+      className="mos-showcase"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      <div className="mos-shot-bar">
-        <div className="mos-dots">
-          <i style={{ background: "#F87171" }} />
-          <i style={{ background: "#FBBF24" }} />
-          <i style={{ background: "#34D399" }} />
-        </div>
-        <div className="mos-shot-url">MarketingOS · {SLIDES[index].name}</div>
-      </div>
-      <div
-        className="mos-slider"
-        role="region"
-        aria-roledescription="carousel"
-        aria-label="MarketingOS top agency features"
-        onTouchStart={(e) => {
-          setPaused(true);
-          touchX.current = e.touches[0].clientX;
-        }}
-        onTouchEnd={(e) => {
-          if (touchX.current === null) return;
-          const dx = e.changedTouches[0].clientX - touchX.current;
-          if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1));
-          touchX.current = null;
-          window.setTimeout(() => setPaused(false), 4000);
-        }}
-      >
-        <div
-          className="mos-slider-track"
-          style={{ transform: `translateX(-${index * 100}%)` }}
-        >
-          {SLIDES.map((slide, i) => (
-            <img
-              key={slide.name}
-              src={slideImages[i]}
-              alt={slide.alt}
-              loading={i === 0 ? "eager" : "lazy"}
-              decoding="async"
-              width="1100"
-              height="688"
-              draggable="false"
-            />
-          ))}
-        </div>
-        <button
-          type="button"
-          className="mos-slider-btn mos-slider-prev"
-          aria-label="Previous feature"
-          onClick={() => go(index - 1)}
-        >
-          ‹
-        </button>
-        <button
-          type="button"
-          className="mos-slider-btn mos-slider-next"
-          aria-label="Next feature"
-          onClick={() => go(index + 1)}
-        >
-          ›
-        </button>
-      </div>
-      <figcaption className="mos-shot-cap mos-slider-cap">
-        <span>
-          {SLIDES[index].caption} Sample screens with demo data — your numbers
-          sync from your own Shopify and Meta accounts.
+      <div className="mos-showcase-copy" key={slide.name}>
+        <span className="mos-pill">
+          <span className="mos-dot" /> MarketingOS · {slide.name}
         </span>
-        <span className="mos-slider-dots">
-          {SLIDES.map((slide, i) => (
+        <h1>{slide.headline}</h1>
+        <p>{slide.line}</p>
+        <div className="mos-btns">
+          <a className="mos-btn" href={APP_URL}>
+            Start Free Trial →
+          </a>
+          <a className="mos-btn2" href="#pricing">
+            View Pricing
+          </a>
+        </div>
+        <div className="mos-trial">
+          14-day free trial · No card required · Cancel anytime
+        </div>
+        <div className="mos-showcase-dots" role="tablist" aria-label="Features">
+          {SLIDES.map((s2, i) => (
             <button
-              key={slide.name}
+              key={s2.name}
               type="button"
+              role="tab"
+              aria-selected={i === index}
               className={i === index ? "mos-slider-dot is-active" : "mos-slider-dot"}
-              aria-label={`Show ${slide.name}`}
-              aria-current={i === index}
+              aria-label={`Show ${s2.name}`}
               onClick={() => go(i)}
             />
           ))}
-        </span>
-      </figcaption>
-    </figure>
+        </div>
+      </div>
+      <figure className="mos-shot mos-showcase-shot">
+        <div className="mos-shot-bar">
+          <div className="mos-dots">
+            <i style={{ background: "#F87171" }} />
+            <i style={{ background: "#FBBF24" }} />
+            <i style={{ background: "#34D399" }} />
+          </div>
+          <div className="mos-shot-url">MarketingOS · {slide.name}</div>
+        </div>
+        <div
+          className="mos-slider"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="MarketingOS top agency features"
+          onTouchStart={(e) => {
+            setPaused(true);
+            touchX.current = e.touches[0].clientX;
+          }}
+          onTouchEnd={(e) => {
+            if (touchX.current === null) return;
+            const dx = e.changedTouches[0].clientX - touchX.current;
+            if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1));
+            touchX.current = null;
+            window.setTimeout(() => setPaused(false), 4000);
+          }}
+        >
+          <div
+            className="mos-slider-track"
+            style={{ transform: `translateX(-${index * 100}%)` }}
+          >
+            {SLIDES.map((s2, i) => (
+              <img
+                key={s2.name}
+                src={slideImages[i]}
+                alt={s2.alt}
+                loading={i === 0 ? "eager" : "lazy"}
+                decoding="async"
+                width="1200"
+                height="675"
+                draggable="false"
+              />
+            ))}
+          </div>
+          <button
+            type="button"
+            className="mos-slider-btn mos-slider-prev"
+            aria-label="Previous feature"
+            onClick={() => go(index - 1)}
+          >
+            ‹
+          </button>
+          <button
+            type="button"
+            className="mos-slider-btn mos-slider-next"
+            aria-label="Next feature"
+            onClick={() => go(index + 1)}
+          >
+            ›
+          </button>
+        </div>
+        <figcaption className="mos-shot-cap mos-slider-cap">
+          <span>
+            {slide.caption} Real dashboard screens with labelled demo data.
+          </span>
+        </figcaption>
+      </figure>
+    </div>
   );
 }
 
@@ -289,43 +320,16 @@ export default function MarketingOS() {
 
       <header className="mos-wrap mos-hero">
         <Reveal>
-          <span className="mos-pill">
-            <span className="mos-dot" /> MarketingOS · By ITcrista
-          </span>
-          <h1>
-            Know your real profit.
-            <br />
-            <span className="mos-grad">Every single morning.</span>
-          </h1>
-          <p>
-            Ads, sales and leads — one clear view. MarketingOS connects your
-            store, Meta ads and leads into one live dashboard — revenue, ad
-            spend, ROAS, COD/RTO, CPL and true profit, refreshed every 15
-            minutes. Built for agencies, online stores and service businesses.
-          </p>
-          <div className="mos-btns">
-            <a className="mos-btn" href={APP_URL}>
-              Start Free Trial →
-            </a>
-            <a className="mos-btn2" href="#pricing">
-              View Pricing
-            </a>
-          </div>
-          <div className="mos-trial">
-            14-day free trial · No card required · Cancel anytime
-          </div>
-          <div className="mos-chips">
-            {["Shopify", "Meta Ads", "Google Analytics", "Search Console", "Daily PDF Report", "Client Workspaces"].map((c) => (
-              <span className="mos-chip" key={c}>
-                <i>◆</i>
-                {c}
-              </span>
-            ))}
-          </div>
-        </Reveal>
-        <Reveal>
           <FeatureSlider />
         </Reveal>
+        <div className="mos-chips">
+          {["Shopify", "Meta Ads", "Google Analytics", "Search Console", "Daily PDF Report", "Client Workspaces"].map((c) => (
+            <span className="mos-chip" key={c}>
+              <i>◆</i>
+              {c}
+            </span>
+          ))}
+        </div>
       </header>
 
       <section className="mos-wrap mos-block">

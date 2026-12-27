@@ -520,3 +520,34 @@
 @media (prefers-reduced-motion: reduce) {
   .mos-slider-track { transition: none; }
 }
+
+/* Adnova-style hero showcase: left copy changes with right slide. */
+.mos-showcase {
+  display: grid; grid-template-columns: minmax(320px, 0.85fr) 1.35fr;
+  gap: clamp(28px, 4vw, 56px); align-items: center; text-align: left;
+}
+.mos-showcase-copy { animation: mos-copy-in 0.55s cubic-bezier(0.22, 0.61, 0.36, 1); }
+@keyframes mos-copy-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.mos-showcase-copy h1 {
+  font-size: clamp(38px, 4.6vw, 64px); font-weight: 900;
+  letter-spacing: -0.045em; line-height: 1.02; margin-top: 24px;
+}
+.mos-showcase-copy p {
+  color: var(--mos-mut); font-size: clamp(16px, 1.6vw, 18.5px);
+  line-height: 1.65; margin-top: 22px; max-width: 520px;
+}
+.mos-showcase-copy .mos-btns { justify-content: flex-start; margin-top: 30px; }
+.mos-showcase-copy .mos-trial { margin-top: 16px; }
+.mos-showcase-dots { display: flex; gap: 8px; margin-top: 34px; }
+.mos-showcase-dots .mos-slider-dot { height: 8px; width: 30px; }
+.mos-showcase-dots .mos-slider-dot.is-active { width: 48px; }
+.mos-showcase-shot { margin: 0; max-width: none; width: 100%; }
+@media (max-width: 1024px) {
+  .mos-showcase { grid-template-columns: 1fr; }
+  .mos-showcase-copy { text-align: center; }
+  .mos-showcase-copy p { margin-left: auto; margin-right: auto; }
+  .mos-showcase-copy .mos-btns, .mos-showcase-dots { justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mos-showcase-copy { animation: none; }
+}
