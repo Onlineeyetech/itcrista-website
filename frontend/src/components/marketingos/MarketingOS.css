@@ -551,3 +551,151 @@
 @media (prefers-reduced-motion: reduce) {
   .mos-showcase-copy { animation: none; }
 }
+
+/* ---- Demo v3 page (approved 27 Dec 2026): navy site theme, real icons,
+   full uncropped screenshots, aligned showcase heights. ---- */
+.mos2-glow { position: absolute; z-index: 0; border-radius: 50%; filter: blur(110px); pointer-events: none; }
+.mos2-glow-a { width: 560px; height: 560px; background: #06b6d4; top: -260px; left: -140px; opacity: .28; }
+.mos2-glow-b { width: 560px; height: 560px; background: #7c3aed; top: -200px; right: -160px; opacity: .34; }
+.mos2-hero-wrap { padding-bottom: clamp(48px, 7vw, 72px); }
+.mos2-hero { display: grid; grid-template-columns: 1fr 1.12fr; gap: clamp(32px, 4.5vw, 56px); align-items: center; }
+.mos2-hero-copy { animation: mos-copy-in .55s cubic-bezier(.22,.61,.36,1); min-width: 0; }
+.mos2-hero-copy h1 { font-size: clamp(38px, 4.6vw, 63px); font-weight: 900; letter-spacing: -.035em; line-height: 1.02; margin-top: 26px; }
+.mos2-hero-copy > p { color: var(--mos-mut); font-size: 16.5px; line-height: 1.65; margin-top: 24px; max-width: 520px; }
+.mos2-hero-copy .mos-btns { margin-top: 34px; }
+.mos2-ticks { display: flex; gap: 14px 26px; flex-wrap: wrap; margin-top: 26px; color: rgba(255,255,255,.55); font-size: 13.5px; }
+.mos2-ticks b { color: #06b6d4; }
+.mos2-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 48px; }
+.mos2-stats strong { font-size: clamp(24px, 2.6vw, 30px); font-weight: 900; letter-spacing: -.03em; display: block; }
+.mos2-stats small { font-size: 10.5px; letter-spacing: .18em; color: rgba(255,255,255,.5); display: block; margin-top: 5px; }
+.mos2-shotwrap { position: relative; margin: 0; min-width: 0; }
+.mos2-shotwrap::before { content: ""; position: absolute; inset: -22px; z-index: 0;
+  background: linear-gradient(135deg, rgba(6,182,212,.35), rgba(124,58,237,.35));
+  filter: blur(46px); border-radius: 36px; }
+.mos2-shot { position: relative; z-index: 1; border: 1px solid rgba(255,255,255,.16);
+  border-radius: 22px; overflow: hidden; background: #0a1525; box-shadow: 0 40px 90px rgba(0,0,0,.55); }
+.mos2-shot-tag { margin-left: auto; flex: none; font-size: 11px; letter-spacing: .14em; color: #06b6d4;
+  border: 1px solid rgba(6,182,212,.4); padding: 5px 12px; border-radius: 999px; white-space: nowrap; }
+.mos2-shot .mos-slider img { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: contain; background: #eef2fb; }
+.mos2-dots { position: relative; z-index: 1; display: flex; justify-content: center; gap: 9px; margin-top: 24px; }
+.mos2-shot-note { position: relative; z-index: 1; text-align: center; color: rgba(255,255,255,.45); font-size: 12.5px; margin-top: 12px; }
+
+.mos2-connects { position: relative; z-index: 3; border-top: 1px solid rgba(255,255,255,.07);
+  border-bottom: 1px solid rgba(255,255,255,.07); padding: 30px 0; }
+.mos2-connects-row { display: flex; align-items: center; justify-content: space-between; gap: 16px 22px; flex-wrap: wrap; }
+.mos2-connects-label { font-size: 11px; letter-spacing: .25em; font-weight: 600; color: rgba(255,255,255,.42); line-height: 1.6; }
+.mos2-brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 700; font-size: 16px;
+  color: rgba(255,255,255,.85); white-space: nowrap; }
+.mos2-brandicon { width: 46px; height: 46px; border-radius: 14px; border: 1px solid rgba(255,255,255,.1);
+  display: grid; place-items: center; flex: none; }
+.mos2-brandicon svg { width: 24px; height: 24px; display: block; }
+.mos2-brandicon-wide svg { width: 36px; height: auto; }
+
+.mos2-block { padding: clamp(64px, 9vw, 96px) 0 8px; }
+.mos2-h2 { font-size: clamp(34px, 4.6vw, 46px); font-weight: 900; letter-spacing: -.03em; line-height: 1.05; margin-top: 24px; }
+.mos2-head-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 28px; margin-top: 24px; }
+.mos2-head-row h2 { font-size: clamp(34px, 4.6vw, 46px); font-weight: 900; letter-spacing: -.03em; line-height: 1.05; }
+.mos2-head-row p { color: var(--mos-mut); font-size: 16.5px; line-height: 1.65; max-width: 400px; }
+.mos2-lead { color: var(--mos-mut); font-size: 16.5px; line-height: 1.65; max-width: 560px; margin: 18px auto 0; }
+.mos2-lead-left { margin-left: 0; }
+
+.mos2-feats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 52px; }
+.mos2-card { border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.03);
+  border-radius: 20px; padding: 30px; transition: transform .35s, border-color .35s; }
+.mos2-card:hover { transform: translateY(-4px); border-color: rgba(56,189,248,.5); }
+.mos2-icon { width: 52px; height: 52px; border-radius: 14px;
+  background: linear-gradient(135deg, rgba(6,182,212,.2), rgba(124,58,237,.2));
+  border: 1px solid rgba(255,255,255,.1); display: grid; place-items: center; color: #06b6d4; }
+.mos2-card h3 { font-size: 19px; font-weight: 800; margin-top: 22px; }
+.mos2-card p { color: var(--mos-mut); font-size: 14.5px; line-height: 1.65; margin-top: 10px; }
+.mos2-explore { display: inline-block; margin-top: 20px; font-size: 13px; font-weight: 600; color: #06b6d4; text-decoration: none; }
+
+/* See the work: full image, no crop/zoom, big and side heights aligned. */
+.mos2-showcase { display: grid; grid-template-columns: 1.9fr 1fr; gap: 22px; margin-top: 48px; align-items: stretch; }
+.mos2-show-big, .mos2-show-small { border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.03);
+  border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; }
+.mos2-show-big img, .mos2-show-small img { width: 100%; height: auto; aspect-ratio: 16/10;
+  object-fit: contain; display: block; flex: none; background: #eef2fb; }
+.mos2-show-body { padding: 26px 30px 30px; flex: 1; display: flex; flex-direction: column; }
+.mos2-show-body b { font-size: 20px; }
+.mos2-show-body p { color: var(--mos-mut); font-size: 14.5px; line-height: 1.65; margin-top: 8px; }
+.mos2-verdicts { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; padding-top: 22px; }
+.mos2-verdicts span { padding: 8px 14px; border-radius: 999px; border: 1px solid; font-size: 12.5px; font-weight: 600; }
+.mos2-show-side { display: grid; grid-template-rows: 1fr 1fr; gap: 22px; }
+.mos2-show-body-sm { padding: 20px 26px; flex: 1; }
+.mos2-show-body-sm b { font-size: 18px; }
+.mos2-show-body-sm p { color: var(--mos-mut); font-size: 14px; line-height: 1.65; margin-top: 6px; }
+
+.mos2-how { position: relative; z-index: 3; padding: clamp(64px, 9vw, 90px) 0 8px;
+  border-top: 1px solid rgba(255,255,255,.07); margin-top: clamp(48px, 7vw, 72px); }
+.mos2-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 50px; }
+.mos2-step { border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.03);
+  border-radius: 20px; padding: 34px; position: relative; overflow: hidden; }
+.mos2-step-num { font-size: 64px; font-weight: 900; line-height: 1; color: transparent;
+  -webkit-text-stroke: 1.5px rgba(6,182,212,.45); }
+.mos2-step h3 { font-size: 20px; font-weight: 800; margin-top: 16px; }
+.mos2-step p { color: var(--mos-mut); font-size: 14.5px; line-height: 1.65; margin-top: 10px; }
+
+.mos2-pricing { text-align: center; }
+.mos2-plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 56px; text-align: left; align-items: stretch; }
+.mos2-plan { border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.03);
+  border-radius: 20px; padding: 38px; display: flex; flex-direction: column; }
+.mos2-plan-hot { background: linear-gradient(165deg, rgba(6,182,212,.14), rgba(124,58,237,.16));
+  border-color: rgba(6,182,212,.45); box-shadow: 0 30px 70px rgba(6,182,212,.14); }
+.mos2-pop { align-self: flex-start; padding: 6px 14px; border-radius: 999px;
+  background: linear-gradient(90deg, #06b6d4, #7c3aed); font-size: 11px; font-weight: 700; letter-spacing: .14em; }
+.mos2-ws { font-size: 11px; letter-spacing: .14em; color: rgba(255,255,255,.45); padding: 6px 0; }
+.mos2-plan-name { font-size: 20px; font-weight: 700; margin-top: 18px; }
+.mos2-price { font-size: 46px; font-weight: 900; letter-spacing: -.03em; margin-top: 14px; }
+.mos2-price span { font-size: 15px; color: var(--mos-mut); font-weight: 600; letter-spacing: 0; }
+.mos2-plan-ws { color: rgba(255,255,255,.55); font-size: 14px; margin-top: 8px; }
+.mos2-plan ul { list-style: none; margin: 26px 0 0; padding: 0; display: grid; gap: 13px;
+  font-size: 14.5px; color: rgba(255,255,255,.78); flex: 1; }
+.mos2-plan li::before { content: "✓"; color: #06b6d4; font-weight: 800; margin-right: 10px; }
+.mos2-plan-btn { width: 100%; justify-content: center; margin-top: 32px; box-sizing: border-box; }
+.mos2-lock-note { color: rgba(255,255,255,.45); font-size: 13.5px; line-height: 1.65; margin: 30px auto 0; max-width: 760px; }
+
+.mos2-google { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
+.mos2-faq-row { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(32px, 5vw, 56px); align-items: start; }
+.mos2-faq { display: grid; gap: 16px; }
+.mos2-q { border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.03); border-radius: 20px; padding: 26px 30px; }
+.mos2-q > button { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; padding: 0; min-height: 44px; }
+.mos2-q b { font-size: 16.5px; }
+.mos2-q-sign { width: 32px; height: 32px; flex: none; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.15); display: grid; place-items: center; color: #06b6d4; font-size: 18px; }
+.mos2-q p { color: var(--mos-mut); font-size: 14.5px; line-height: 1.65; margin-top: 12px; }
+
+.mos2-final { position: relative; border-radius: 28px; overflow: hidden;
+  border: 1px solid rgba(255,255,255,.14);
+  background: linear-gradient(120deg, #0a1525, #12294d 55%, #2a1660);
+  padding: clamp(40px, 6vw, 64px); text-align: center;
+  margin: clamp(56px, 8vw, 84px) 0 clamp(64px, 9vw, 96px); }
+.mos2-final-in { position: relative; z-index: 2; }
+.mos2-final h2 { font-size: clamp(32px, 4.4vw, 44px); font-weight: 900; letter-spacing: -.03em; line-height: 1.08; }
+.mos2-final p { color: var(--mos-mut); font-size: 16.5px; line-height: 1.65; margin: 18px auto 0; max-width: 520px; }
+.mos2-final .mos-btns { justify-content: center; margin-top: 34px; }
+
+@media (max-width: 1024px) {
+  .mos2-hero { grid-template-columns: 1fr; }
+  .mos2-hero-copy { text-align: center; }
+  .mos2-hero-copy > p { margin-left: auto; margin-right: auto; }
+  .mos2-hero-copy .mos-btns, .mos2-ticks { justify-content: center; }
+  .mos2-stats { max-width: 560px; margin-left: auto; margin-right: auto; }
+  .mos2-feats { grid-template-columns: repeat(2, 1fr); }
+  .mos2-showcase { grid-template-columns: 1fr; }
+  .mos2-steps, .mos2-google { grid-template-columns: 1fr; }
+  .mos2-plans { grid-template-columns: 1fr; max-width: 520px; margin-left: auto; margin-right: auto; }
+  .mos2-faq-row { grid-template-columns: 1fr; }
+  .mos2-head-row { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 640px) {
+  .mos2-stats { grid-template-columns: repeat(2, 1fr); }
+  .mos2-feats { grid-template-columns: 1fr; }
+  .mos2-connects-row { justify-content: flex-start; }
+  .mos2-brand { font-size: 14.5px; }
+  .mos2-plan { padding: 30px 24px; }
+  .mos2-q { padding: 22px; }
+  .mos2-shot-tag { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .mos2-hero-copy { animation: none; } }
