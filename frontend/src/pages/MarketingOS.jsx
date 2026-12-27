@@ -306,8 +306,9 @@ export default function MarketingOS() {
         <div className="mos-note">
           Online billing is being rolled out — start your free trial today and
           we will notify you before any charge. When the trial or a plan ends,
-          your dashboard becomes read-only; your data is never deleted, and
-          full access returns immediately when a plan is activated.
+          your dashboard pauses behind a plan screen until a plan is
+          activated; your data is never deleted, and full access returns
+          immediately when a plan is activated.
         </div>
       </section>
 
