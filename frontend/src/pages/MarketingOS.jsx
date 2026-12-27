@@ -3,7 +3,141 @@ import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import "../components/marketingos/MarketingOS.css";
 import { APP_URL, Reveal } from "../components/marketingos/shared";
-import dashboardImage from "../components/marketingos/dashboardImage";
+import slideImages from "../components/marketingos/slideImages";
+
+const SLIDES = [
+  {
+    name: "Command Center",
+    alt: "MarketingOS Command Center with demo data — client health, revenue, ROAS and alerts for every workspace",
+    caption: "Command Center — every client, revenue, ROAS and risk on one screen.",
+  },
+  {
+    name: "Top Creatives",
+    alt: "MarketingOS Top Creatives with demo data — winning and losing ads with spend and ROAS",
+    caption: "Top Creatives — see which ads are winning, losing or getting tired.",
+  },
+  {
+    name: "Swipe File",
+    alt: "MarketingOS Swipe File with demo data — saved ads with hooks, tags and briefs",
+    caption: "Swipe File — save winning ads and turn them into briefs in one click.",
+  },
+  {
+    name: "Profit Leak Detector",
+    alt: "MarketingOS Profit Leak Detector with demo data — COD RTO, low-stock ads and weak creatives priced in rupees",
+    caption: "Profit Leak Detector — every leak priced in rupees, with the fix.",
+  },
+  {
+    name: "White-label Report",
+    alt: "MarketingOS white-label client report with demo data — your agency logo, PDF and email",
+    caption: "White-label Report — client-ready PDF and email with your logo.",
+  },
+];
+
+function FeatureSlider() {
+  const [index, setIndex] = React.useState(0);
+  const [paused, setPaused] = React.useState(false);
+  const touchX = React.useRef(null);
+
+  React.useEffect(() => {
+    if (paused) return undefined;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    const timer = window.setInterval(
+      () => setIndex((i) => (i + 1) % SLIDES.length),
+      3600
+    );
+    return () => window.clearInterval(timer);
+  }, [paused, index]);
+
+  const go = (i) => setIndex((i + SLIDES.length) % SLIDES.length);
+
+  return (
+    <figure
+      className="mos-shot"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+    >
+      <div className="mos-shot-bar">
+        <div className="mos-dots">
+          <i style={{ background: "#F87171" }} />
+          <i style={{ background: "#FBBF24" }} />
+          <i style={{ background: "#34D399" }} />
+        </div>
+        <div className="mos-shot-url">MarketingOS · {SLIDES[index].name}</div>
+      </div>
+      <div
+        className="mos-slider"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="MarketingOS top agency features"
+        onTouchStart={(e) => {
+          setPaused(true);
+          touchX.current = e.touches[0].clientX;
+        }}
+        onTouchEnd={(e) => {
+          if (touchX.current === null) return;
+          const dx = e.changedTouches[0].clientX - touchX.current;
+          if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1));
+          touchX.current = null;
+          window.setTimeout(() => setPaused(false), 4000);
+        }}
+      >
+        <div
+          className="mos-slider-track"
+          style={{ transform: `translateX(-${index * 100}%)` }}
+        >
+          {SLIDES.map((slide, i) => (
+            <img
+              key={slide.name}
+              src={slideImages[i]}
+              alt={slide.alt}
+              loading={i === 0 ? "eager" : "lazy"}
+              decoding="async"
+              width="1100"
+              height="688"
+              draggable="false"
+            />
+          ))}
+        </div>
+        <button
+          type="button"
+          className="mos-slider-btn mos-slider-prev"
+          aria-label="Previous feature"
+          onClick={() => go(index - 1)}
+        >
+          ‹
+        </button>
+        <button
+          type="button"
+          className="mos-slider-btn mos-slider-next"
+          aria-label="Next feature"
+          onClick={() => go(index + 1)}
+        >
+          ›
+        </button>
+      </div>
+      <figcaption className="mos-shot-cap mos-slider-cap">
+        <span>
+          {SLIDES[index].caption} Sample screens with demo data — your numbers
+          sync from your own Shopify and Meta accounts.
+        </span>
+        <span className="mos-slider-dots">
+          {SLIDES.map((slide, i) => (
+            <button
+              key={slide.name}
+              type="button"
+              className={i === index ? "mos-slider-dot is-active" : "mos-slider-dot"}
+              aria-label={`Show ${slide.name}`}
+              aria-current={i === index}
+              onClick={() => go(i)}
+            />
+          ))}
+        </span>
+      </figcaption>
+    </figure>
+  );
+}
 
 const FEATURES = [
   {
@@ -190,28 +324,7 @@ export default function MarketingOS() {
           </div>
         </Reveal>
         <Reveal>
-          <figure className="mos-shot">
-            <div className="mos-shot-bar">
-              <div className="mos-dots">
-                <i style={{ background: "#F87171" }} />
-                <i style={{ background: "#FBBF24" }} />
-                <i style={{ background: "#34D399" }} />
-              </div>
-              <div className="mos-shot-url">MarketingOS · Overview</div>
-            </div>
-            <img
-              src={dashboardImage}
-              alt="MarketingOS sample dashboard with demo data — revenue, orders, ad spend and ROAS"
-              loading="lazy"
-              decoding="async"
-              width="1400"
-              height="875"
-            />
-            <figcaption className="mos-shot-cap">
-              Sample dashboard with demo data. Your numbers sync from your
-              own Shopify and Meta accounts.
-            </figcaption>
-          </figure>
+          <FeatureSlider />
         </Reveal>
       </header>
 
