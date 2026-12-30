@@ -9,6 +9,15 @@ import { Search, ArrowUpRight, Clock, Calendar, Tag, BookOpen } from "lucide-rea
 /* ------------------------------------------------------------------ */
 const BLOG_POSTS = [
   {
+    title: "How to Hire a Shopify Developer in India (2027): Cost, Skills & 12 Questions to Ask",
+    excerpt: "Planning to hire a Shopify developer in India? Compare freelancer, agency and dedicated developer costs, check the skills that actually matter, and ask the 12 questions that separate a safe hire from an expensive lesson.",
+    slug: "/blog/hire-shopify-developer-in-india",
+    category: "Shopify Development",
+    date: "December 30, 2026",
+    read: "9 min",
+    img: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&q=80",
+  },
+  {
     title: "Shopify Store Redesign Cost in India (2027): Price, Timeline & Checklist",
     excerpt: "What does a Shopify store redesign actually cost in India? Compare theme refresh, customisation, conversion-focused redesign and custom theme prices, timelines, and the SEO-safe checklist that protects your rankings and sales.",
     slug: "/blog/shopify-store-redesign-cost-india",
