@@ -6,7 +6,7 @@ import BlogPageTemplate from "../components/BlogPageTemplate";
  * and (optionally) the export name. Routing is intentionally untouched.
  */
 const article = {
-  slug: "shopify-themes-vs-custom-hydrogen-2026",
+  slug: "custom-website-development-guide",
   title: "Why High-Growth Ecommerce Brands Choose Custom Shopify Development in 2026",
   excerpt:
     "Discover why growing ecommerce brands are moving beyond generic Shopify themes and investing in custom Shopify development for better performance, SEO, conversions, and long-term growth.",

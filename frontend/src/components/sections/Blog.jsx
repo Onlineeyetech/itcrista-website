@@ -4,6 +4,15 @@ import { Link } from "react-router-dom";
 
 const posts = [
   {
+    title: "Shopify Store Redesign Cost in India (2027): Price, Timeline & Checklist",
+    excerpt: "Compare theme refresh, customisation, conversion-focused redesign and custom theme prices in India, with timelines and an SEO-safe launch checklist.",
+    slug: "/blog/shopify-store-redesign-cost-india",
+    category: "Store Redesign",
+    date: "December 30, 2026",
+    read: "9 min",
+    img: "https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=1600&q=80",
+  },
+  {
     title: "Shopify Store Migration Guide (2026): Move Your Website Without Losing SEO or Data",
     excerpt: "Planning to migrate your ecommerce website to Shopify? Learn how to transfer products, customers, orders, URLs and SEO settings while avoiding common migration mistakes.",
     slug: "/blog/shopify-store-migration-guide",
@@ -24,7 +33,7 @@ const posts = [
   {
     title: "Why Your Website Gets Traffic But No Leads: 15 Conversion Problems",
     excerpt: "Getting website traffic but no leads? Discover 15 common conversion problems that stop visitors from becoming customers, from weak CTAs and poor UX to slow performance, unclear messaging, and trust issues.",
-    slug: "/blog/Website-Gets-Traffic-But-No-Leads",
+    slug: "/blog/website-gets-traffic-but-no-leads",
     category: "Conversion Optimization",
     date: "August 23, 2026",
     read: "15 min",

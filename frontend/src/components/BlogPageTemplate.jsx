@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import {
   ArrowLeft,
@@ -40,6 +41,12 @@ const wordCount = (blocks = []) =>
     if (typeof b.quote === "string") acc += b.quote.split(/\s+/).length;
     if (Array.isArray(b.faqs)) {
       acc += b.faqs.map((f) => `${f.q} ${f.a}`).join(" ").split(/\s+/).length;
+    }
+    if (Array.isArray(b.rows)) {
+      acc += b.rows.flat().join(" ").split(/\s+/).length;
+    }
+    if (Array.isArray(b.links)) {
+      acc += b.links.map((l) => `${l.label} ${l.note || ""}`).join(" ").split(/\s+/).length;
     }
     return acc;
   }, 0);
@@ -146,6 +153,70 @@ function Block({ b, slug, i }) {
       </div>
     );
   }
+  if (b.type === "table") {
+    return (
+      <div className="mt-8" data-testid={test(`table-${i}`)}>
+        <div className="overflow-x-auto max-w-full rounded-2xl border border-white/10">
+          <table className="w-full min-w-[560px] text-left text-sm md:text-base">
+            {b.caption && (
+              <caption className="px-5 py-4 text-left font-display font-bold text-white bg-white/[0.04]">
+                {b.caption}
+              </caption>
+            )}
+            <thead>
+              <tr className="bg-[#06B6D4]/10">
+                {(b.columns || []).map((c) => (
+                  <th key={c} className="px-5 py-3.5 font-semibold text-white whitespace-nowrap">
+                    {c}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {(b.rows || []).map((row, r) => (
+                <tr key={r} className="border-t border-white/10 align-top">
+                  {row.map((cell, c) => (
+                    <td
+                      key={c}
+                      className={`px-5 py-4 leading-relaxed ${c === 0 ? "font-semibold text-white" : "text-white/70"}`}
+                    >
+                      {cell}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {b.note && <p className="mt-3 text-sm text-white/50 leading-relaxed">{b.note}</p>}
+      </div>
+    );
+  }
+  if (b.type === "links") {
+    return (
+      <div
+        data-testid={test(`links-${i}`)}
+        className="mt-8 rounded-2xl border border-[#06B6D4]/25 bg-[#06B6D4]/[0.06] p-6"
+      >
+        {b.title && (
+          <div className="font-display font-bold text-white text-lg mb-4">{b.title}</div>
+        )}
+        <ul className="space-y-3">
+          {(b.links || []).map((l) => (
+            <li key={l.href}>
+              <Link
+                to={l.href}
+                className="inline-flex items-center gap-2 font-semibold text-[#06B6D4] hover:text-white transition"
+              >
+                {l.label} <ArrowUpRight className="w-4 h-4 shrink-0" />
+              </Link>
+              {l.note && <span className="block text-sm text-white/55 mt-0.5">{l.note}</span>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  }
   if (b.type === "faqs") {
     return (
       <div data-testid={test(`faqs-${i}`)} className="mt-10">
@@ -185,20 +256,73 @@ export default function BlogPageTemplate({
   publishDate,
   category,
   featuredImage,
+  featuredImageAlt,
   content = [],
   relatedPosts = [],
   slug,
+  metaTitle,
+  metaDescription,
+  cta,
 }) {
   const articleSlug = slug || slugify(title);
   const toc = buildToc(content);
   const minutes = readingTime(content);
   const test = (k) => `${articleSlug}-${k}`;
+  const canonicalUrl = `https://itcrista.in/blog/${articleSlug}`;
+  const pageTitle = metaTitle || `${title} | ITCrista infoX`;
+  const pageDescription = (metaDescription || excerpt || "").slice(0, 160);
+  const parsedDate = publishDate ? new Date(publishDate) : null;
+  const datePublished =
+    parsedDate && !Number.isNaN(parsedDate.getTime())
+      ? parsedDate.toISOString().slice(0, 10)
+      : undefined;
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: title,
+    description: pageDescription,
+    ...(featuredImage ? { image: [featuredImage] } : {}),
+    ...(datePublished ? { datePublished, dateModified: datePublished } : {}),
+    author: { "@type": "Person", name: author.name },
+    publisher: {
+      "@type": "Organization",
+      name: "ITCrista infoX",
+      url: "https://itcrista.in/",
+    },
+    mainEntityOfPage: { "@type": "WebPage", "@id": canonicalUrl },
+    articleSection: category,
+  };
+  const ctaContent = {
+    titleTop: "Want this kind of work",
+    titleAccent: "for your brand?",
+    text: "We partner with a small number of founders each quarter. Tell us about your project — we respond within 24 hours.",
+    primaryLabel: "Book a strategy call",
+    primaryHref: "/contact",
+    secondaryLabel: "View case studies",
+    secondaryHref: "/portfolio",
+    ...(cta || {}),
+  };
 
   return (
     <main
       data-testid={`${articleSlug}-page`}
       className="bg-[#071120] text-white"
     >
+      <Helmet>
+        <title>{pageTitle}</title>
+        <meta name="description" content={pageDescription} />
+        <link rel="canonical" href={canonicalUrl} />
+        <meta property="og:type" content="article" />
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:description" content={pageDescription} />
+        <meta property="og:url" content={canonicalUrl} />
+        {featuredImage && <meta property="og:image" content={featuredImage} />}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={pageTitle} />
+        <meta name="twitter:description" content={pageDescription} />
+        {featuredImage && <meta name="twitter:image" content={featuredImage} />}
+        <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
+      </Helmet>
       {/* ---------------------------- 1. HERO ---------------------------- */}
       <section
         data-testid={test("hero")}
@@ -207,7 +331,7 @@ export default function BlogPageTemplate({
         <div className="absolute inset-0 bg-grid opacity-40 pointer-events-none" />
         <div className="relative max-w-7xl mx-auto px-6 md:px-10">
           <Link
-            to="/blog"
+            to="/blogs"
             data-testid={test("back-link")}
             className="inline-flex items-center gap-2 text-sm text-white/55 hover:text-white transition mb-8"
           >
@@ -272,7 +396,7 @@ export default function BlogPageTemplate({
           >
             <img
               src={featuredImage}
-              alt={title}
+              alt={featuredImageAlt || title}
               className="absolute inset-0 w-full h-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#071120] via-transparent to-transparent" />
@@ -284,7 +408,7 @@ export default function BlogPageTemplate({
       <section className="relative py-16 md:py-24">
         <div className="max-w-7xl mx-auto px-6 md:px-10 grid lg:grid-cols-12 gap-10 lg:gap-16">
           {/* Sticky TOC */}
-          <aside className="lg:col-span-3 order-2 lg:order-1">
+          <aside className="lg:col-span-3 order-2 lg:order-1 min-w-0">
             <div className="lg:sticky lg:top-28">
               <div
                 data-testid={test("toc")}
@@ -318,7 +442,7 @@ export default function BlogPageTemplate({
           {/* Article */}
           <article
             data-testid={test("article")}
-            className="lg:col-span-9 order-1 lg:order-2 max-w-none"
+            className="lg:col-span-9 order-1 lg:order-2 max-w-none min-w-0"
           >
             {content.map((b, i) => (
               <Block key={i} b={b} slug={articleSlug} i={i} />
@@ -398,26 +522,26 @@ export default function BlogPageTemplate({
         </div>
         <div className="relative max-w-4xl mx-auto px-6 md:px-10 text-center">
           <h2 className="font-display font-black tracking-tighter text-white text-3xl sm:text-4xl md:text-5xl leading-[1.02]">
-            Want this kind of work
-            <br /> <span className="text-gradient">for your brand?</span>
+            {ctaContent.titleTop}
+            <br /> <span className="text-gradient">{ctaContent.titleAccent}</span>
           </h2>
           <p className="mt-6 text-white/65 max-w-xl mx-auto">
-            We partner with a small number of founders each quarter. Tell us about your project — we respond within 24 hours.
+            {ctaContent.text}
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <Link
-              to="/contact"
+              to={ctaContent.primaryHref}
               data-testid={test("cta-primary")}
               className="inline-flex items-center gap-2 px-7 py-4 rounded-full bg-white text-[#071120] font-semibold hover:bg-[#06B6D4] hover:text-white transition-colors btn-shine"
             >
-              Book a strategy call <ArrowUpRight className="w-4 h-4" />
+              {ctaContent.primaryLabel} <ArrowUpRight className="w-4 h-4" />
             </Link>
             <Link
-              to="/portfolio"
+              to={ctaContent.secondaryHref}
               data-testid={test("cta-secondary")}
               className="inline-flex items-center gap-2 px-7 py-4 rounded-full border border-white/15 text-white font-semibold hover:bg-white/5 transition"
             >
-              View case studies
+              {ctaContent.secondaryLabel}
             </Link>
           </div>
         </div>
@@ -432,7 +556,7 @@ export default function BlogPageTemplate({
                 Continue reading
               </h3>
               <Link
-                to="/blog"
+                to="/blogs"
                 className="hidden sm:inline-flex items-center gap-2 text-sm text-white/60 hover:text-white"
               >
                 All articles <ArrowUpRight className="w-4 h-4" />

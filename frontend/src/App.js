@@ -1,6 +1,6 @@
 import { useEffect, lazy, Suspense } from "react";
 import "./App.css";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
@@ -27,6 +27,7 @@ import WebsiteGetsTrafficButNoLeads from "./pages/Blogs/WebsiteGetsTrafficButNoL
 import ShopifyWebsiteCostIndia from "./pages/Blogs/ShopifyWebsiteCostIndia";
 import ShopifySpeedOptimization from "./pages/Blogs/ShopifySpeedOptimization";
 import ShopifyStoreMigration from "./pages/Blogs/ShopifyStoreMigration";
+import ShopifyRedesignCostIndia from "./pages/Blogs/ShopifyRedesignCostIndia";
 // Code-split: MarketingOS product/legal pages (incl. the dashboard image
 // and MarketingOS.css) load only on /marketingos* routes, keeping them out
 // of the main bundle every visitor downloads on first load.
@@ -71,6 +72,8 @@ function App() {
           <Route path="/blog/shopify-website-development-cost-india" element={<ShopifyWebsiteCostIndia />} />
           <Route path="/blog/shopify-speed-optimization-guide" element={<ShopifySpeedOptimization />} />
           <Route path="/blog/shopify-store-migration-guide" element={<ShopifyStoreMigration />} />
+          <Route path="/blog/shopify-store-redesign-cost-india" element={<ShopifyRedesignCostIndia />} />
+          <Route path="/blog" element={<Navigate to="/blogs" replace />} />
           <Route path="/blogs" element={<Blogs />} />
           <Route path="/marketingos" element={<MarketingOS />} />
           <Route path="/marketingos/privacy" element={<MarketingOSLegal page="privacy" />} />

@@ -1,7 +1,7 @@
 import BlogPageTemplate from "../components/BlogPageTemplate";
 
 const article = {
-  slug: "shopify-vs-wordpress-2026",
+  slug: "shopify-vs-wordpress",
 
   title:
     "Shopify vs WordPress: Which Platform Is Better for Your Business in 2026?",

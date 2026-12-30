@@ -1,52 +1,146 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
-<url>
-  <loc>https://itcrista.in/</loc>
-  <priority>1.0</priority>
-</url>
+  <url>
+    <loc>https://itcrista.in/</loc>
+    <priority>1.0</priority>
+  </url>
 
-<url>
-  <loc>https://itcrista.in/about</loc>
-  <priority>0.8</priority>
-</url>
+  <url>
+    <loc>https://itcrista.in/about</loc>
+    <priority>0.8</priority>
+  </url>
 
-<url>
-  <loc>https://itcrista.in/services</loc>
-  <priority>0.9</priority>
-</url>
+  <url>
+    <loc>https://itcrista.in/services</loc>
+    <priority>0.9</priority>
+  </url>
 
-<url>
-  <loc>https://itcrista.in/portfolio</loc>
-  <priority>0.9</priority>
-</url>
+  <url>
+    <loc>https://itcrista.in/services/custom-website-development</loc>
+    <priority>0.9</priority>
+  </url>
 
-<url>
-  <loc>https://itcrista.in/blog</loc>
-  <priority>0.8</priority>
-</url>
-<url>
-  <loc>https://itcrista.in/blog/shopify-vs-wordpress</loc>
-  <priority>0.8</priority>
-</url>
-<url>
-  <loc>https://itcrista.in/contact</loc>
-  <priority>0.8</priority>
-</url>
+  <url>
+    <loc>https://itcrista.in/services/shopify-development</loc>
+    <priority>0.9</priority>
+  </url>
 
-<url>
-  <loc>https://itcrista.in/services/custom-website-development</loc>
-  <priority>0.9</priority>
-</url>
+  <url>
+    <loc>https://itcrista.in/services/wordpress-development</loc>
+    <priority>0.9</priority>
+  </url>
 
-<url>
-  <loc>https://itcrista.in/services/shopify-development</loc>
-  <priority>0.9</priority>
-</url>
+  <url>
+    <loc>https://itcrista.in/services/speed-optimization</loc>
+    <priority>0.8</priority>
+  </url>
 
-<url>
-  <loc>https://itcrista.in/services/wordpress-development</loc>
-  <priority>0.9</priority>
-</url>
+  <url>
+    <loc>https://itcrista.in/services/maintenance-support</loc>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://itcrista.in/services/ui-ux-design</loc>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://itcrista.in/portfolio</loc>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://itcrista.in/contact</loc>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://itcrista.in/blogs</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://itcrista.in/blog/shopify-store-redesign-cost-india</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://itcrista.in/blog/shopify-store-migration-guide</loc>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://itcrista.in/blog/shopify-website-development-cost-india</loc>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://itcrista.in/blog/shopify-speed-optimization-guide</loc>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://itcrista.in/blog/website-gets-traffic-but-no-leads</loc>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://itcrista.in/blog/ai-powered-web-development</loc>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://itcrista.in/blog/shopify-vs-wordpress</loc>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://itcrista.in/blog/websitelosingcustomers</loc>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://itcrista.in/blog/how-to-choose-the-right-web-development-agency-2026</loc>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://itcrista.in/blog/25-website-mistakes-that-hurt-google-rankings</loc>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://itcrista.in/blog/technical-seo-checklist-for-business-websites</loc>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://itcrista.in/blog/custom-website-development-guide</loc>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://itcrista.in/marketingos</loc>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://itcrista.in/marketingos/privacy</loc>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://itcrista.in/marketingos/terms</loc>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://itcrista.in/marketingos/data-deletion</loc>
+    <priority>0.5</priority>
+  </url>
 
 </urlset>

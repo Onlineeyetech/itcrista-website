@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 import { motion, AnimatePresence } from "framer-motion";
 import { Search, ArrowUpRight, Clock, Calendar, Tag, BookOpen } from "lucide-react";
 
@@ -7,6 +8,24 @@ import { Search, ArrowUpRight, Clock, Calendar, Tag, BookOpen } from "lucide-rea
 /*                    Reusable blog dataset                            */
 /* ------------------------------------------------------------------ */
 const BLOG_POSTS = [
+  {
+    title: "Shopify Store Redesign Cost in India (2027): Price, Timeline & Checklist",
+    excerpt: "What does a Shopify store redesign actually cost in India? Compare theme refresh, customisation, conversion-focused redesign and custom theme prices, timelines, and the SEO-safe checklist that protects your rankings and sales.",
+    slug: "/blog/shopify-store-redesign-cost-india",
+    category: "Store Redesign",
+    date: "December 30, 2026",
+    read: "9 min",
+    img: "https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=1600&q=80",
+  },
+  {
+    title: "Shopify Speed Optimization: How to Fix a Slow Shopify Store in 2026",
+    excerpt: "Is your Shopify store loading slowly? Learn how to improve Shopify speed, fix Core Web Vitals, optimize images, reduce JavaScript and improve the mobile shopping experience.",
+    slug: "/blog/shopify-speed-optimization-guide",
+    category: "Shopify Development",
+    date: "December 2026",
+    read: "8 min",
+    img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1800&q=80",
+  },
      {
     title: "Shopify Store Migration Guide (2026): Move Your Website Without Losing SEO or Data",
     excerpt: "Planning to migrate your ecommerce website to Shopify? Learn how to transfer products, customers, orders, URLs and SEO settings while avoiding common migration mistakes.",
@@ -28,7 +47,7 @@ const BLOG_POSTS = [
     {
     title: "Why Your Website Gets Traffic But No Leads: 15 Conversion Problems",
     excerpt: "Getting website traffic but no leads? Discover 15 common conversion problems that stop visitors from becoming customers, from weak CTAs and poor UX to slow performance, unclear messaging, and trust issues.",
-    slug: "/blog/Website-Gets-Traffic-But-No-Leads",
+    slug: "/blog/website-gets-traffic-but-no-leads",
     category: "Conversion Optimization",
     date: "August 23, 2026",
     read: "15 min",
@@ -99,7 +118,7 @@ const BLOG_POSTS = [
   },
 ];
 
-const CATEGORIES = ["All", "Ecommerce", "Shopify", "WordPress", "Performance", "Design", "Engineering", "Conversion"];
+const CATEGORIES = ["All", ...new Set(BLOG_POSTS.map((p) => p.category))];
 
 const PAGE_SIZE = 8;
 
@@ -138,6 +157,23 @@ export default function Blogs() {
 
   return (
     <main data-testid="blogs-page" className="bg-[#071120] text-white">
+      <Helmet>
+        <title>Blog | Shopify, Web Development & SEO Insights | ITCrista infoX</title>
+        <meta
+          name="description"
+          content="Practical guides on Shopify redesign and development costs, store speed, migration, technical SEO and conversion — from the ITcrista infoX studio."
+        />
+        <link rel="canonical" href="https://itcrista.in/blogs" />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="Blog | Shopify, Web Development & SEO Insights | ITCrista infoX" />
+        <meta
+          property="og:description"
+          content="Practical guides on Shopify redesign and development costs, store speed, migration, technical SEO and conversion — from the ITcrista infoX studio."
+        />
+        <meta property="og:url" content="https://itcrista.in/blogs" />
+        <meta property="og:image" content="https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=1600&q=80" />
+        <meta name="twitter:card" content="summary_large_image" />
+      </Helmet>
       {/* ---------------------------- HERO ---------------------------- */}
       <section
         data-testid="blogs-hero"
@@ -191,7 +227,7 @@ export default function Blogs() {
               <button
                 key={c}
                 onClick={() => onFilter(c)}
-                data-testid={`blogs-filter-${c.toLowerCase()}`}
+                data-testid={`blogs-filter-${c.toLowerCase().replace(/\s+/g, "-")}`}
                 className={`whitespace-nowrap px-5 py-2.5 rounded-full text-sm font-medium border transition ${
                   category === c
                     ? "bg-white text-[#071120] border-white"
@@ -261,7 +297,7 @@ export default function Blogs() {
                             <Calendar className="w-3 h-3" /> {p.date}
                           </span>
                           <span className="inline-flex items-center gap-1.5">
-                            <Clock className="w-3 h-3" /> {p.readTime} read
+                            <Clock className="w-3 h-3" /> {p.read} read
                           </span>
                         </div>
                         <h3 className="font-display font-bold text-white text-lg md:text-xl leading-snug mt-3 group-hover:text-[#06B6D4] transition-colors line-clamp-3">

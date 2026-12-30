@@ -1,7 +1,7 @@
 import BlogPageTemplate from "../../components/BlogPageTemplate";
 
 const article = {
-  slug: "15-signs-your-business-website-is-losing-customers",
+  slug: "websitelosingcustomers",
 
   title:
     "15 Signs Your Business Website Is Losing Customers (And How to Fix Them)",

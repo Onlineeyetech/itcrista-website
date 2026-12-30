@@ -18,4 +18,6 @@ MarketingOS is a marketing analytics dashboard for agencies and online store own
 - [Home](https://itcrista.in) - Main portfolio and business overview.
 - [Services](https://itcrista.in/services) - Detailed list of our development offerings.
 - [Contact](https://itcrista.in/contact) - Get in touch for project consultations.
+- [Blog](https://itcrista.in/blogs) - Guides on Shopify redesign and development costs, store speed, migration, SEO and conversion.
+- [Shopify Store Redesign Cost in India](https://itcrista.in/blog/shopify-store-redesign-cost-india) - Redesign price ranges by scope, timelines and an SEO-safe checklist.
 - [Sitemap](https://itcrista.in/sitemap.xml) - Full list of website URLs for deep crawling.
