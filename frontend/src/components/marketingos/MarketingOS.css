@@ -699,3 +699,58 @@
   .mos2-shot-tag { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .mos2-hero-copy { animation: none; } }
+
+/* Client reviews (live from MarketingOS backend; section is absent when
+   the owner switch is OFF or there are no verified reviews yet). */
+.mos2-reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 52px; align-items: stretch; }
+.mos2-review { border: 1px solid rgba(255,255,255,.1);
+  background: linear-gradient(165deg, rgba(6,182,212,.07), rgba(124,58,237,.07));
+  border-radius: 20px; padding: 30px; display: flex; flex-direction: column;
+  transition: transform .35s, border-color .35s; min-width: 0; }
+.mos2-review:hover { transform: translateY(-4px); border-color: rgba(251,191,36,.45); }
+.mos2-stars { display: inline-flex; gap: 3px; }
+.mos2-review h3 { font-size: 17.5px; font-weight: 800; line-height: 1.35; margin-top: 16px; overflow-wrap: anywhere; }
+.mos2-review > p { color: var(--mos-mut); font-size: 14.5px; line-height: 1.65; margin-top: 10px; overflow-wrap: anywhere; }
+.mos2-review-reply { margin-top: 18px; padding: 16px 18px; border-radius: 14px;
+  border: 1px solid rgba(6,182,212,.3); background: rgba(6,182,212,.06); }
+.mos2-review-reply b { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #06b6d4; }
+.mos2-review-reply p { color: rgba(255,255,255,.78); font-size: 14px; line-height: 1.6; margin-top: 7px; overflow-wrap: anywhere; }
+.mos2-review footer { display: flex; align-items: center; gap: 12px; margin-top: auto; padding-top: 24px; flex-wrap: wrap; }
+.mos2-review-avatar { width: 42px; height: 42px; flex: none; border-radius: 50%; display: grid; place-items: center;
+  background: linear-gradient(135deg, var(--mos-cyan), var(--mos-purple));
+  font-weight: 900; font-size: 16px; color: #fff; }
+.mos2-review-who { display: grid; gap: 2px; min-width: 0; flex: 1; }
+.mos2-review-who b { font-size: 15px; overflow-wrap: anywhere; }
+.mos2-review-who small { color: rgba(255,255,255,.5); font-size: 12.5px; overflow-wrap: anywhere; }
+.mos2-verified { display: inline-flex; align-items: center; gap: 6px; flex: none;
+  font-size: 11.5px; font-weight: 700; color: #34d399;
+  border: 1px solid rgba(52,211,153,.4); border-radius: 999px; padding: 6px 11px; }
+.mos2-reviews-more { display: flex; justify-content: center; margin-top: 36px; }
+.mos2-reviews-more .mos-btn2 { cursor: pointer; font: inherit; min-height: 48px; }
+@media (max-width: 1024px) { .mos2-reviews { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) {
+  .mos2-reviews { grid-template-columns: 1fr; margin-top: 40px; }
+  .mos2-review { padding: 24px; }
+  .mos2-reviews-more .mos-btn2 { flex: 1 1 100%; }
+}
+/* All-reviews window: page length never grows with review count. */
+.mos2-reviews-overlay { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center;
+  padding: 20px; background: rgba(3, 8, 18, .72);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.mos2-reviews-window { width: min(680px, 100%); max-height: min(82vh, 820px); display: flex; flex-direction: column;
+  border-radius: 24px; border: 1px solid rgba(255,255,255,.16); background: #0a1525;
+  box-shadow: 0 40px 100px rgba(0,0,0,.6); overflow: hidden; }
+.mos2-reviews-window-head { display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 20px 24px; border-bottom: 1px solid rgba(255,255,255,.1); font-size: 16px; }
+.mos2-reviews-window-head button { width: 44px; height: 44px; flex: none; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.05); color: #fff;
+  display: grid; place-items: center; cursor: pointer; }
+.mos2-reviews-scroll { overflow-y: auto; padding: 20px 24px 24px; display: grid; gap: 16px;
+  overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.mos2-reviews-scroll .mos2-review { padding: 24px; }
+@media (max-width: 640px) {
+  .mos2-reviews-overlay { padding: 0; align-items: end; }
+  .mos2-reviews-window { width: 100%; max-height: 88vh; border-radius: 24px 24px 0 0; }
+  .mos2-reviews-scroll { padding: 16px 16px 20px; }
+  .mos2-reviews-window-head { padding: 16px; }
+}

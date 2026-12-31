@@ -162,6 +162,141 @@ const FAQS = [
   { q: "How often does data update?", a: "Automatically every 15 minutes, plus a Sync Now button whenever you want the latest numbers instantly." },
 ];
 
+/* Client reviews come live from the MarketingOS dashboard backend — the
+   same public endpoint the login page uses. Only real, visible (not
+   hidden) verified reviews are returned; when the owner switch is OFF or
+   there are no reviews yet, this section renders nothing at all. */
+const REVIEWS_URL =
+  "https://marketingos-production-5f6ec361.up.railway.app/public/reviews";
+const ACCOUNT_LABELS = {
+  agency: "Agency",
+  store: "Store owner",
+  service: "Service business",
+};
+
+function Stars({ rating }) {
+  return (
+    <span className="mos2-stars" role="img" aria-label={`${rating} out of 5 stars`}>
+      {[1, 2, 3, 4, 5].map((n) => (
+        <svg key={n} width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"
+          fill={n <= Math.round(rating) ? "#FBBF24" : "none"}
+          stroke={n <= Math.round(rating) ? "#FBBF24" : "rgba(255,255,255,.35)"}
+          strokeWidth="1.8" strokeLinejoin="round">
+          <path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.4L12 17.4l-5.8 3-1.1-6.4L.4 9.4l6.5-.9z" />
+        </svg>
+      ))}
+    </span>
+  );
+}
+
+function ReviewCard({ r }) {
+  return (
+    <article className="mos2-review">
+      <Stars rating={r.rating} />
+      {r.title ? <h3>{r.title}</h3> : null}
+      <p>{r.body}</p>
+      {r.ownerReply ? (
+        <div className="mos2-review-reply">
+          <b>Reply from MarketingOS</b>
+          <p>{r.ownerReply}</p>
+        </div>
+      ) : null}
+      <footer>
+        <span className="mos2-review-avatar" aria-hidden="true">
+          {(r.authorName || "?").trim().charAt(0).toUpperCase()}
+        </span>
+        <span className="mos2-review-who">
+          <b>{r.authorName}</b>
+          <small>
+            {[r.businessName, ACCOUNT_LABELS[r.accountType] || null]
+              .filter(Boolean).join(" \u00b7 ")}
+          </small>
+        </span>
+        <span className="mos2-verified">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M20 6L9 17l-5-5" />
+          </svg>
+          Verified client
+        </span>
+      </footer>
+    </article>
+  );
+}
+
+function ClientReviews() {
+  const [data, setData] = React.useState(null);
+  const [open, setOpen] = React.useState(false);
+  React.useEffect(() => {
+    const ctrl = new AbortController();
+    fetch(REVIEWS_URL, { signal: ctrl.signal })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d && d.enabled && d.count > 0 && Array.isArray(d.reviews) && d.reviews.length) {
+          setData(d);
+        }
+      })
+      .catch(() => { /* reviews are optional — stay hidden on any failure */ });
+    return () => ctrl.abort();
+  }, []);
+  React.useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => { if (e.key === "Escape") setOpen(false); };
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+  if (!data) return null;
+  /* Page stays short however many reviews arrive: only the first three
+     show inline, the rest open in a window that scrolls inside itself. */
+  const shown = data.reviews.slice(0, 3);
+  return (
+    <section className="mos-wrap mos2-block" id="reviews">
+      <Reveal>
+        <span className="mos-pill"><span className="mos-dot" /> Client reviews</span>
+        <h2 className="mos2-h2">Rated <span className="mos-grad">{Number(data.average).toFixed(1)} / 5</span> by
+          {" "}{data.count} verified {data.count === 1 ? "client" : "clients"}.</h2>
+        <p className="mos2-lead mos2-lead-left">
+          Every review below comes from a real MarketingOS account — no paid or
+          invented ratings.
+        </p>
+      </Reveal>
+      <Reveal className="mos2-reviews">
+        {shown.map((r) => <ReviewCard key={r.id} r={r} />)}
+      </Reveal>
+      {data.reviews.length > 3 ? (
+        <div className="mos2-reviews-more">
+          <button type="button" className="mos-btn2" onClick={() => setOpen(true)}>
+            Read all {data.count} reviews
+          </button>
+        </div>
+      ) : null}
+      {open ? (
+        <div className="mos2-reviews-overlay" role="dialog" aria-modal="true"
+          aria-label="All client reviews" onClick={() => setOpen(false)}>
+          <div className="mos2-reviews-window" onClick={(e) => e.stopPropagation()}>
+            <div className="mos2-reviews-window-head">
+              <b>{Number(data.average).toFixed(1)} / 5 · {data.count} verified reviews</b>
+              <button type="button" aria-label="Close reviews" onClick={() => setOpen(false)}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+                  <path d="M18 6L6 18M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+            <div className="mos2-reviews-scroll">
+              {data.reviews.map((r) => <ReviewCard key={r.id} r={r} />)}
+            </div>
+          </div>
+        </div>
+      ) : null}
+    </section>
+  );
+}
+
 function Faq() {
   const [open, setOpen] = React.useState(0);
   return (
@@ -289,6 +424,8 @@ export default function MarketingOS() {
           </Reveal>
         </div>
       </section>
+
+      <ClientReviews />
 
       <section className="mos-wrap mos2-block mos2-pricing" id="pricing">
         <Reveal>
